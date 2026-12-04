@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>Rybakowa Estetycznie</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFFFFF;
+    --cream-deep:#FFFFFF;
+    --panel:#FFFFFF;
+    --ink:#26221E;
+    --ink-soft:#726A60;
+    --line:#F1DFA8;
+    --gold:#E7AE1E;
+    --gold-deep:#B9840F;
+    --gold-pale:#FCF1CE;
+    --blush:#D8B9A0;
+    --shadow: 0 20px 50px -25px rgba(42,36,32,0.25);
+  }
+  :root[data-theme="dark"]{
+    --cream:#FFFFFF;
+    --cream-deep:#FFFFFF;
+    --panel:#FFFFFF;
+    --ink:#26221E;
+    --ink-soft:#726A60;
+    --line:#F1DFA8;
+    --gold:#E7AE1E;
+    --gold-deep:#B9840F;
+    --gold-pale:#FCF1CE;
+    --blush:#D8B9A0;
+    --shadow: 0 20px 50px -25px rgba(42,36,32,0.25);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Manrope', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding:0 20px;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+  a{color:inherit;}
+  img{max-width:100%;}
+  .wrap{max-width:1180px; margin:0 auto;}
+  .eyebrow{
+    font-size:0.72rem; letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--gold-deep); font-weight:700; display:inline-block; margin:0 0 14px;
+  }
+  h1,h2,h3{font-family:'Fraunces', Georgia, serif; font-weight:500; text-wrap:balance; margin:0;}
+  .display-italic{font-style:italic; font-weight:400;}
+  p{line-height:1.7; color:var(--ink-soft); margin:0;}
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:1; transform:none;}
+  .js .reveal{opacity:0; transform:translateY(28px); transition:opacity 0.8s cubic-bezier(.22,1,.36,1), transform 0.8s cubic-bezier(.22,1,.36,1);}
+  .js .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- nav ---------- */
+  .nav-spacer{height:88px;}
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:18px 20px;
+    transition:background 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
+  }
+  header .bar{
+    max-width:1180px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between; gap:24px;
+  }
+  header.scrolled{
+    background:color-mix(in srgb, var(--cream) 92%, transparent);
+    backdrop-filter:blur(14px);
+    box-shadow:0 1px 0 var(--line);
+    padding:12px 20px;
+  }
+  .logo{
+    font-family:'Fraunces', serif; font-size:1.28rem; letter-spacing:0.01em;
+    text-decoration:none; color:var(--ink); white-space:nowrap;
+  }
+  .logo em{font-style:italic; color:var(--gold);}
+  nav.tabs{display:flex; gap:26px; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none;}
+  nav.tabs::-webkit-scrollbar{display:none;}
+  nav.tabs a{
+    font-size:0.82rem; font-weight:600; text-decoration:none; color:var(--ink-soft);
+    white-space:nowrap; position:relative; padding:6px 0; transition:color 0.3s ease;
+  }
+  nav.tabs a::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
+    background:var(--gold); transform:scaleX(0); transform-origin:left;
+    transition:transform 0.35s cubic-bezier(.22,1,.36,1);
+  }
+  nav.tabs a:hover, nav.tabs a.active{color:var(--ink);}
+  nav.tabs a:hover::after, nav.tabs a.active::after{transform:scaleX(1);}
+  .book-btn{
+    font-size:0.78rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;
+    background:var(--ink); color:var(--cream); border:1px solid var(--ink);
+    padding:11px 20px; border-radius:2px; text-decoration:none; white-space:nowrap;
+    transition:background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  }
+  .book-btn:hover{background:transparent; color:var(--ink); transform:translateY(-1px);}
+  :root[data-theme="dark"] .book-btn, @media (prefers-color-scheme:dark){}
+  .nav-toggle{display:none;}
+  @media (max-width:480px){
+    header, header.scrolled{padding:14px 16px;}
+    .logo{font-size:1.05rem;}
+    .book-btn{font-size:0.66rem; padding:9px 13px; letter-spacing:0.01em;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:48px 0 40px;
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:start;
+  }
+  .hero h1{font-size:clamp(2.4rem, 4.6vw, 3.9rem); line-height:1.06; letter-spacing:-0.01em;}
+  .hero .lede{margin-top:22px; max-width:44ch; font-size:1.05rem;}
+  .hero-cta{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--gold); color:#2A2015; font-weight:700; font-size:0.86rem;
+    letter-spacing:0.03em; text-transform:uppercase; text-decoration:none;
+    padding:15px 26px; border-radius:2px; display:inline-block;
+    box-shadow:var(--shadow); transition:transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px); background:var(--gold-deep);}
+  .btn-ghost{
+    border:1px solid var(--line); color:var(--ink); text-decoration:none; font-weight:600;
+    font-size:0.86rem; padding:15px 24px; border-radius:2px; display:inline-block;
+    transition:border-color 0.3s ease, background 0.3s ease;
+  }
+  .btn-ghost:hover{border-color:var(--gold); background:var(--gold-pale);}
+  .hero-stats{display:flex; flex-wrap:wrap; gap:20px 34px; margin-top:32px; padding-top:22px; border-top:1px solid var(--line);}
+  .hero-stats div b{display:block; font-family:'Fraunces', serif; font-size:1.5rem; font-weight:500;}
+  .hero-stats div span{font-size:0.74rem; color:var(--ink-soft); letter-spacing:0.02em;}
+
+  .hero-visual{position:relative; width:100%; max-width:360px; justify-self:end;}
+  .hero-carousel-label{margin-bottom:16px; text-align:center;}
+  .hero-carousel-label .eyebrow{margin-bottom:6px;}
+  .hero-carousel-label h3{
+    font-size:1.25rem;
+    transition:opacity 0.3s ease, transform 0.3s cubic-bezier(.22,1,.36,1);
+  }
+  .hero-carousel-label h3.fade-out{opacity:0; transform:translateY(-6px) translateX(var(--dir, 0px));}
+  .hero-carousel{position:relative;}
+  .hero-frame{
+    position:relative; border-radius:4px; overflow:hidden; box-shadow:var(--shadow);
+    border:1px solid var(--line);
+    transition:opacity 0.32s ease, transform 0.32s cubic-bezier(.22,1,.36,1);
+  }
+  .hero-frame.fade-out{opacity:0; transform:translateX(var(--dir, 16px)) scale(0.97);}
+  @media (prefers-reduced-motion: reduce){
+    .hero-frame, .hero-carousel-label h3{transition:none;}
+  }
+  .hero-arrow{
+    position:absolute; top:50%; transform:translateY(-50%); z-index:5;
+    width:42px; height:42px; border-radius:50%; border:1px solid var(--line);
+    background:var(--panel); display:flex; align-items:center; justify-content:center;
+    cursor:pointer; box-shadow:var(--shadow);
+    transition:border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+  }
+  .hero-arrow:hover{border-color:var(--gold); background:var(--gold-pale);}
+  .hero-arrow svg{width:17px; height:17px; stroke:var(--ink);}
+  .hero-arrow.prev{left:-20px;}
+  .hero-arrow.next{right:-20px;}
+  .hero-carousel-dots{display:flex; gap:7px; justify-content:center; margin-top:18px;}
+  .hero-dot{width:6px; height:6px; border-radius:50%; background:var(--line); border:none; padding:0; cursor:pointer; transition:background 0.3s ease, transform 0.3s ease;}
+  .hero-dot.active{background:var(--gold); transform:scale(1.4);}
+  .hero-details-link{
+    display:block; width:100%; margin-top:16px; text-align:center;
+    background:none; border:none; padding:6px; cursor:pointer;
+    font-size:0.82rem; font-weight:700; letter-spacing:0.02em; color:var(--gold-deep);
+    transition:color 0.3s ease;
+  }
+  .hero-details-link:hover{color:var(--ink);}
+
+  /* ---------- before / after slider (real photos) ---------- */
+  .ba{
+    position:relative; width:100%; aspect-ratio:3/4; border-radius:4px; overflow:hidden;
+    user-select:none; -webkit-user-select:none; touch-action:pan-y; cursor:ew-resize;
+    background:#1E1A16; border:1px solid var(--line);
+  }
+  .ba img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; -webkit-user-drag:none;}
+  .ba .ba-before{position:absolute; inset:0; clip-path:inset(0 50% 0 0);}
+  .ba .tag{
+    position:absolute; top:14px; z-index:2; font-size:0.68rem; font-weight:800; letter-spacing:0.14em;
+    padding:6px 11px; border-radius:20px; background:rgba(20,16,12,0.55); color:#F3E9D8;
+    backdrop-filter:blur(3px); pointer-events:none;
+  }
+  .ba .tag.before{left:14px;}
+  .ba .tag.after{right:14px;}
+  .ba-handle{
+    position:absolute; top:0; bottom:0; left:50%; width:0; z-index:3;
+    display:flex; align-items:center; justify-content:center; pointer-events:none;
+  }
+  .ba-handle::before{content:""; position:absolute; top:0; bottom:0; width:2px; background:#F3E9D8; box-shadow:0 0 0 1px rgba(0,0,0,0.15);}
+  .ba-grip{
+    position:relative; width:42px; height:42px; border-radius:50%; background:#F3E9D8;
+    box-shadow:0 6px 18px rgba(0,0,0,0.35); display:flex; align-items:center; justify-content:center;
+  }
+  .ba-grip svg{width:18px; height:18px;}
+  .ba:focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+  .effect-figure{margin:0; max-width:440px;}
+  .effect-figure figcaption{margin-top:10px; font-size:0.82rem; color:var(--ink-soft);}
+
+  /* ---------- studio gallery ---------- */
+  .gallery{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  .gallery figure{margin:0;}
+  .gallery img{width:100%; aspect-ratio:2/3; object-fit:cover; display:block; border-radius:4px; border:1px solid var(--line);}
+  .gallery figcaption{margin-top:10px; font-size:0.8rem; color:var(--ink-soft);}
+  @media (max-width:860px){ .gallery{grid-template-columns:repeat(2,1fr); gap:14px;} }
+
+  /* ---------- section shell ---------- */
+  section{padding:48px 0;}
+  section.alt{background:var(--cream-deep); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(1.9rem, 3.2vw, 2.6rem);}
+  .section-head p{margin-top:16px; font-size:1rem;}
+
+  /* ---------- about strip ---------- */
+  section.strip{padding:32px 0 40px; border-top:1px solid var(--line);}
+  .strip{display:flex; flex-wrap:wrap; gap:40px; align-items:flex-start; justify-content:space-between;}
+  .strip .lead{max-width:34ch;}
+  .strip .lead h2{font-size:clamp(1.7rem,2.8vw,2.3rem);}
+  .strip-points{display:grid; grid-template-columns:repeat(3,minmax(140px,1fr)); gap:28px; max-width:560px;}
+  .strip-points div{border-top:2px solid var(--gold); padding-top:14px; min-width:0;}
+  .strip-points b{font-family:'Fraunces',serif; font-weight:500; font-size:1.5rem; display:block;}
+  .strip-points span{font-size:0.8rem; color:var(--ink-soft);}
+
+  /* ---------- treatments index ---------- */
+  .index-list{border-top:1px solid var(--line);}
+  .index-row{
+    display:grid; grid-template-columns:64px 1.3fr 1.8fr auto; gap:24px; align-items:center;
+    padding:30px 0; border-bottom:1px solid var(--line); border-top:none; border-left:none; border-right:none;
+    transition:background 0.35s ease; cursor:pointer; scroll-margin-top:110px;
+  }
+  .index-row:hover, .index-row:focus-visible{background:var(--gold-pale);}
+  @keyframes rowFlash{
+    0%{background:var(--gold-pale);}
+    75%{background:var(--gold-pale);}
+    100%{background:transparent;}
+  }
+  .index-row:target{animation:rowFlash 1.8s ease-out;}
+  .slide-row{
+    opacity:0; transform:translateX(-56px);
+    transition:transform 0.65s cubic-bezier(.22,1,.36,1), opacity 0.55s ease;
+    transition-delay:calc(var(--i, 0) * 70ms);
+  }
+  .slide-row.in{opacity:1; transform:translateX(0);}
+  @media (prefers-reduced-motion: reduce){
+    .slide-row{opacity:1; transform:none; transition:none;}
+  }
+  .index-row:focus-visible{outline:2px solid var(--gold); outline-offset:-2px;}
+  .index-num{font-family:'Fraunces',serif; font-size:1rem; color:var(--gold); font-weight:500;}
+  .index-name h3{font-size:1.3rem; font-weight:500;}
+  .index-name span{display:block; margin-top:5px; font-size:0.76rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft);}
+  .index-desc p{font-size:0.92rem;}
+  .index-arrow{
+    width:38px; height:38px; border-radius:50%; border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    transition:border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+  }
+  .index-row:hover .index-arrow{border-color:var(--gold); background:var(--gold); transform:rotate(45deg);}
+  .index-arrow svg{width:15px; height:15px; stroke:var(--ink);}
+  .index-row:hover .index-arrow svg{stroke:#2A2015;}
+
+  /* ---------- effects showcase ---------- */
+  .effects-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:48px;}
+  .effect-card h3{font-size:1.15rem; margin-bottom:4px;}
+  .effect-card .eyebrow{margin-bottom:2px;}
+
+  /* ---------- pricing ---------- */
+  .price-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:6px;
+    padding:38px 40px; box-shadow:var(--shadow);
+  }
+  .price-cat{margin-bottom:28px;}
+  .price-cat:last-child{margin-bottom:0;}
+  .price-cat h3{
+    font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; font-weight:700;
+    color:var(--gold-deep); font-family:'Manrope',sans-serif; margin-bottom:14px;
+    padding-bottom:10px; border-bottom:1px solid var(--line);
+  }
+  .price-line{
+    display:flex; justify-content:space-between; align-items:baseline; gap:16px;
+    padding:9px 0; font-size:0.95rem;
+  }
+  .price-line .dots{flex:1; border-bottom:1px dotted var(--line); margin:0 2px 5px;}
+  .price-line .val{font-variant-numeric:tabular-nums; color:var(--ink-soft); font-style:italic; white-space:nowrap;}
+  .price-note{
+    margin-top:30px; padding-top:24px; border-top:1px solid var(--line);
+    font-size:0.84rem; display:flex; gap:10px; align-items:flex-start;
+  }
+
+  /* ---------- CTA banner ---------- */
+  .cta-banner{
+    background:var(--ink); color:var(--cream); border-radius:6px; padding:64px 48px;
+    text-align:center; position:relative; overflow:hidden;
+  }
+  .cta-banner::before{
+    content:""; position:absolute; inset:0;
+    background:radial-gradient(60% 80% at 50% -10%, color-mix(in srgb, var(--gold) 30%, transparent), transparent 70%);
+  }
+  .cta-banner h2{color:var(--cream); position:relative; font-size:clamp(1.8rem,3vw,2.4rem);}
+  .cta-banner p{color:color-mix(in srgb, var(--cream) 70%, transparent); margin-top:14px; position:relative;}
+  .cta-banner .hero-cta{justify-content:center; position:relative;}
+
+  /* ---------- treatment modal ---------- */
+  .modal-overlay{
+    position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center;
+    padding:24px; background:rgba(24,20,16,0.5); backdrop-filter:blur(4px);
+    opacity:0; pointer-events:none; transition:opacity 0.35s ease;
+  }
+  .modal-overlay.open{opacity:1; pointer-events:auto;}
+  .modal-panel{
+    background:var(--panel); border-radius:6px; max-width:760px; width:100%;
+    max-height:88vh; overflow-y:auto; box-shadow:0 30px 70px -20px rgba(20,16,12,0.45);
+    padding:44px; position:relative;
+    transform:translateY(18px) scale(0.98); opacity:0; transition:transform 0.4s cubic-bezier(.22,1,.36,1), opacity 0.35s ease;
+  }
+  .modal-overlay.open .modal-panel{transform:translateY(0) scale(1); opacity:1;}
+  .modal-close{
+    position:absolute; top:20px; right:20px; width:38px; height:38px; border-radius:50%;
+    border:1px solid var(--line); background:var(--cream); display:flex; align-items:center; justify-content:center;
+    cursor:pointer; transition:border-color 0.3s ease, background 0.3s ease;
+  }
+  .modal-close:hover{border-color:var(--gold); background:var(--gold-pale);}
+  .modal-close svg{width:16px; height:16px; stroke:var(--ink);}
+  .modal-kicker{font-size:0.76rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); margin-top:4px; display:block;}
+  .modal-panel h2{font-size:clamp(1.6rem,3vw,2.1rem); margin-top:10px; padding-right:40px;}
+  .modal-desc{margin-top:18px; font-size:0.98rem; max-width:60ch;}
+  .modal-price{margin-top:28px; padding-top:24px; border-top:1px solid var(--line);}
+  .modal-price .eyebrow{margin-bottom:14px; display:block;}
+  .modal-effects{margin-top:32px; padding-top:28px; border-top:1px solid var(--line);}
+  .modal-effects .eyebrow{margin-bottom:16px;}
+  .modal-effects-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:28px;}
+  .modal-body{margin-top:8px;}
+  .modal-body h4{
+    font-family:'Manrope',sans-serif; font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase;
+    font-weight:700; color:var(--gold-deep); margin:28px 0 10px;
+  }
+  .modal-body p{font-size:0.95rem; margin-top:10px; max-width:62ch;}
+  .modal-body ul{margin:10px 0 0; padding-left:20px; color:var(--ink-soft); line-height:1.7; font-size:0.95rem;}
+  .modal-body li{margin-bottom:4px;}
+  .modal-body li b{color:var(--ink); font-weight:600;}
+  .modal-tagline{margin-top:24px; font-family:'Fraunces',serif; font-style:italic; font-size:1.08rem; color:var(--ink);}
+  .pkg-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-top:14px;}
+  .pkg{border:1px solid var(--line); border-radius:4px; padding:18px 18px 16px; background:var(--panel);}
+  .pkg h5{font-family:'Fraunces',serif; font-weight:500; font-size:1.1rem; margin:0;}
+  .pkg p{font-size:0.82rem; margin-top:6px;}
+  .pkg ul{margin-top:10px; font-size:0.88rem;}
+  .modal-cta{margin-top:36px; padding-top:28px; border-top:1px solid var(--line); display:flex; align-items:center; gap:18px; flex-wrap:wrap;}
+  @media (max-width:640px){
+    .modal-panel{padding:30px 22px;}
+    .modal-effects-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- footer ---------- */
+  footer{padding:64px 0 48px;}
+  .foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; border-bottom:1px solid var(--line); padding-bottom:40px; margin-bottom:24px;}
+  .foot-grid h4{font-size:0.76rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:14px; font-weight:700;}
+  .foot-grid a{display:block; text-decoration:none; font-size:0.9rem; color:var(--ink); margin-bottom:9px; transition:color 0.3s ease;}
+  .foot-grid a:hover{color:var(--gold-deep);}
+  .foot-bottom{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:0.78rem; color:var(--ink-soft);}
+
+  @media (max-width:860px){
+    nav.tabs{display:none;}
+    .hero{grid-template-columns:1fr; padding-top:8px;}
+    .hero-visual{width:100%; max-width:320px; justify-self:auto; margin:36px auto 0;}
+    .hero-arrow.prev{left:6px;}
+    .hero-arrow.next{right:6px;}
+    .strip{flex-direction:column;}
+    .strip-points{grid-template-columns:repeat(3,minmax(0,1fr)); max-width:100%; gap:20px;}
+    .index-row{grid-template-columns:40px 1fr auto; grid-template-areas:"num name arrow" "desc desc desc"; row-gap:10px;}
+    .index-num{grid-area:num;} .index-name{grid-area:name;} .index-arrow{grid-area:arrow;} .index-desc{grid-area:desc;}
+    .effects-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr; gap:28px;}
+  }
+</style>
+</head>
+<body class="js">
+
+
+
+<header id="siteHeader">
+  <div class="bar">
+    <a class="logo" href="#top">Rybakowa <em>Estetycznie</em></a>
+    <nav class="tabs" id="tabNav">
+      <a href="#dermapen">Dermapen</a>
+      <a href="#btx">Btx</a>
+      <a href="#rf">RF Mikroigłowa</a>
+      <a href="#epilacja">Depilacja Laserowa</a>
+      <a href="#laser-te">Laser Tulowo-Erbowy</a>
+      <a href="#pielegnacja">Pielęgnacja</a>
+      <a href="#makijaz">Makijaż Permanentny</a>
+    </nav>
+    <a class="book-btn" href="https://wellmify.com/pl/bogatynia/rybakowa-estetycznie" target="_blank" rel="noopener">Umów wizytę</a>
+  </div>
+</header>
+<div class="nav-spacer" id="top"></div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="padding-top:24px;">
+    <div>
+      <span class="eyebrow">Gabinet kosmetologii estetycznej · Bogatynia</span>
+      <h1>Pielęgnacja, która <span class="display-italic">widać</span> — nie tylko czuć.</h1>
+      <p class="lede">Zabiegi na twarz i ciało łączące nowoczesny sprzęt z indywidualnym podejściem: depilacja laserowa Medilase PRO, radiofrekwencja mikroigłowa Estefrax, laser tulowo-erbowy, Dermapen, Btx i makijaż permanentny — w spokojnej, kameralnej przestrzeni.</p>
+      <div class="hero-cta">
+        <a class="btn-primary" href="https://wellmify.com/pl/bogatynia/rybakowa-estetycznie" target="_blank" rel="noopener">Zarezerwuj termin</a>
+        <a class="btn-ghost" href="#zabiegi">Zobacz zabiegi</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>7</b><span>kategorii zabiegów</span></div>
+        <div><b>1:1</b><span>indywidualna konsultacja</span></div>
+        <div><b>Bogatynia</b><span>Dolny Śląsk</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-carousel-label">
+        <span class="eyebrow">Zobacz efekty zabiegów</span>
+        <h3 id="heroCarouselTitle">Depilacja Laserowa</h3>
+      </div>
+      <div class="hero-carousel">
+        <button class="hero-arrow prev" id="heroPrev" type="button" aria-label="Poprzedni zabieg">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="hero-frame" id="heroFrame"></div>
+        <button class="hero-arrow next" id="heroNext" type="button" aria-label="Następny zabieg">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+      <div class="hero-carousel-dots" id="heroDots"></div>
+      <button class="hero-details-link" id="heroDetailsLink" type="button">Zobacz szczegóły i cennik →</button>
+    </div>
+  </section>
+
+  <!-- ABOUT STRIP -->
+  <section class="strip reveal">
+    <div class="lead">
+      <span class="eyebrow">O gabinecie</span>
+      <h2>Estetyka bez pośpiechu</h2>
+    </div>
+    <div class="strip-points">
+      <div><b>Konsultacja</b><span>Dobór zabiegu do skóry i celu, bez presji sprzedaży.</span></div>
+      <div><b>Sprzęt</b><span>Medilase PRO, RF mikroigłowa Estefrax, laser tulowo-erbowy 1927 / 1550 nm.</span></div>
+      <div><b>Pielęgnacja</b><span>Plan zabiegowy i domowy dopasowany do efektu.</span></div>
+    </div>
+  </section>
+
+  <!-- TREATMENTS INDEX -->
+  <section id="zabiegi">
+    <div class="section-head reveal">
+      <span class="eyebrow">Menu zabiegów</span>
+      <h2>Siedem sposobów na odnowę skóry</h2>
+      <p>Każdy zabieg dobierany indywidualnie — poniżej krótki opis, na miejscu pełna konsultacja.</p>
+    </div>
+    <div class="index-list">
+
+      <div class="index-row slide-row" style="--i:0;" id="dermapen" data-treatment="dermapen" role="button" tabindex="0" aria-haspopup="dialog">
+        <span class="index-num">01</span>
+        <div class="index-name"><h3>Dermapen</h3><span>Mikronakłuwanie</span></div>
+        <div class="index-desc"><p>Stymulacja naturalnej regeneracji skóry — wyrównuje teksturę, spłyca blizny potrądzikowe i drobne zmarszczki.</p></div>
+        <div class="index-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div>
+      </div>
+
+      <div class="index-row slide-row" style="--i:1;" id="btx" data-treatment="btx" role="button" tabindex="0" aria-haspopup="dialog">
+        <span class="index-num">02</span>
+        <div class="index-name"><h3>Btx</h3><span>Toksyna botulinowa</span></div>
+        <div class="index-desc"><p>Redukcja zmarszczek mimicznych w okolicy czoła, zmarszczki lwiej i kurzych łapek — efekt naturalny i wypoczęty.</p></div>
+        <div class="index-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div>
+      </div>
+
+      <div class="index-row slide-row" style="--i:2;" id="rf" data-treatment="rf" role="button" tabindex="0" aria-haspopup="dialog">
+        <span class="index-num">03</span>
+        <div class="index-name"><h3>RF Mikroigłowa</h3><span>Estefrax · królowa zabiegów odmładzających</span></div>
+        <div class="index-desc"><p>Mikronakłuwanie i fala radiowa RF działają jednocześnie — skóra staje się jędrniejsza, gęstsza i gładsza, a blizny potrądzikowe mniej widoczne.</p></div>
+        <div class="index-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div>
+      </div>
+
+      <div class="index-row slide-row" style="--i:3;" id="epilacja" data-treatment="epilacja" role="button" tabindex="0" aria-haspopup="dialog">
+        <span class="index-num">04</span>
+        <div class="index-name"><h3>Depilacja Laserowa</h3><span>Laser diodowy Medilase PRO</span></div>
+        <div class="index-desc"><p>Cztery długości fali i system chłodzenia — długotrwała redukcja owłosienia w komforcie. Gotowe pakiety: Pure Skin, Femme i Signature Full Body.</p></div>
+        <div class="index-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div>
+      </div>
+
+      <div class="index-row slide-row" style="--i:4;" id="laser-te" data-treatment="laser-te" role="button" tabindex="0" aria-haspopup="dialog">
+        <span class="index-num">05</span>
+        <div class="index-name"><h3>Laser Tulowo-Erbowy</h3><span>Skin Reset · 1927 nm &amp; 1550 nm</span></div>
+        <div class="index-desc"><p>Przebarwienia, szary koloryt, rozszerzone pory i drobne zmarszczki — odnowa jakości skóry zamiast maskowania problemu.</p></div>
+        <div class="index-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div>
+      </div>
+
+      <div class="index-row slide-row" style="--i:5;" id="pielegnacja" data-treatment="pielegnacja" role="button" tabindex="0" aria-haspopup="dialog">
+        <span class="index-num">06</span>
+        <div class="index-name"><h3>Zabiegi Pielęgnacyjne</h3><span>Oczyszczanie i nawilżenie</span></div>
+        <div class="index-desc"><p>Głębokie oczyszczanie, peelingi i maski dopasowane do potrzeb skóry — baza pod każdy plan pielęgnacyjny.</p></div>
+        <div class="index-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div>
+      </div>
+
+      <div class="index-row slide-row" style="--i:6;" id="makijaz" data-treatment="makijaz" role="button" tabindex="0" aria-haspopup="dialog">
+        <span class="index-num">07</span>
+        <div class="index-name"><h3>Makijaż Permanentny</h3><span>Brwi, kreska, usta</span></div>
+        <div class="index-desc"><p>Precyzyjne podkreślenie naturalnej urody — pigmentacja utrzymująca się długo, dopasowana kolorystycznie.</p></div>
+        <div class="index-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STUDIO -->
+  <section id="gabinet">
+    <div class="section-head reveal">
+      <span class="eyebrow">Gabinet i sprzęt</span>
+      <h2>Nowoczesny sprzęt, spokojna przestrzeń</h2>
+      <p>Pracuję na urządzeniach klasy medycznej — laserze diodowym Medilase PRO, radiofrekwencji mikroigłowej Estefrax i laserze tulowo-erbowym. Każdy zabieg zaczyna się od konsultacji i doboru parametrów do Twojej skóry.</p>
+    </div>
+    <div class="gallery reveal">
+      <figure><img src="zdjecia/sesja-01.jpg" alt="Właścicielka gabinetu z głowicą lasera Medilase PRO" loading="lazy"><figcaption>Depilacja laserowa Medilase PRO</figcaption></figure>
+      <figure><img src="zdjecia/sesja-02.jpg" alt="Właścicielka gabinetu przy urządzeniu do radiofrekwencji mikroigłowej" loading="lazy"><figcaption>Radiofrekwencja mikroigłowa Estefrax</figcaption></figure>
+      <figure><img src="zdjecia/sesja-07.jpg" alt="Strefa konsultacji w gabinecie" loading="lazy"><figcaption>Konsultacja przed zabiegiem</figcaption></figure>
+      <figure><img src="zdjecia/sesja-10.jpg" alt="Wnętrze gabinetu Rybakowa Estetycznie" loading="lazy"><figcaption>Gabinet w Bogatyni</figcaption></figure>
+    </div>
+  </section>
+
+</div>
+
+<!-- TREATMENT DETAIL MODAL -->
+<div class="modal-overlay" id="treatmentModal" role="presentation">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Zamknij">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <span class="modal-kicker" id="modalKicker">Zabieg</span>
+    <h2 id="modalTitle">—</h2>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div class="modal-body" id="modalBody"></div>
+
+    <div class="modal-price">
+      <span class="eyebrow">Cennik</span>
+      <div class="price-cat" id="modalPriceLines" style="margin-bottom:0;"></div>
+    </div>
+
+    <div class="modal-effects" id="modalEffects">
+      <span class="eyebrow">Przed i po</span>
+      <div class="modal-effects-grid" id="modalEffectsGrid"></div>
+    </div>
+
+    <div class="modal-cta">
+      <a class="btn-primary" id="modalBook" href="https://wellmify.com/pl/bogatynia/rybakowa-estetycznie" target="_blank" rel="noopener">Umów ten zabieg ↗</a>
+      <span style="font-size:0.84rem; color:var(--ink-soft);">Rezerwacja online na Wellmify. Ceny „od” mogą zależeć od zakresu zabiegu.</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- CTA -->
+  <section style="padding-top:8px;">
+    <div class="cta-banner reveal">
+      <span class="eyebrow" style="color:var(--gold-deep);">Umów się</span>
+      <h2>Pierwszy krok to konsultacja</h2>
+      <p>Napisz przez Instagram, dobierzemy zabieg do Twoich potrzeb i skóry — ceny i efekty każdego zabiegu znajdziesz po kliknięciu w niego wyżej.</p>
+      <div class="hero-cta">
+        <a class="btn-primary" href="https://wellmify.com/pl/bogatynia/rybakowa-estetycznie" target="_blank" rel="noopener">Zarezerwuj online</a>
+        <a class="btn-ghost" href="https://www.instagram.com/rybakowa_estetycznie" target="_blank" rel="noopener">Napisz na Instagramie</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top" style="margin-bottom:14px; display:inline-block;">Rybakowa <em>Estetycznie</em></a>
+        <p style="max-width:34ch; margin-top:10px;">Gabinet kosmetologii estetycznej w Bogatyni — pielęgnacja twarzy i ciała w oparciu o sprawdzone technologie.</p>
+      </div>
+      <div>
+        <h4>Zabiegi</h4>
+        <a href="#dermapen">Dermapen</a>
+        <a href="#btx">Btx</a>
+        <a href="#rf">RF Mikroigłowa</a>
+        <a href="#epilacja">Depilacja Laserowa</a>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <a href="https://www.instagram.com/rybakowa_estetycznie" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="#zabiegi">Zabiegi i cennik</a>
+        <a href="https://wellmify.com/pl/bogatynia/rybakowa-estetycznie" target="_blank" rel="noopener">Rezerwacja online ↗</a>
+        <span style="display:block; font-size:0.9rem; color:var(--ink-soft); margin-top:4px;">Bogatynia, Dolny Śląsk</span>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Rybakowa Estetycznie</span>
+      <span>Prototyp strony — treści i ceny do potwierdzenia</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  // header scroll state
+  var header = document.getElementById('siteHeader');
+  var onScroll = function(){
+    if(window.scrollY > 40){ header.classList.add('scrolled'); }
+    else{ header.classList.remove('scrolled'); }
+  };
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // reveal on scroll
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.15, rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // treatment rows: slide in from the left once, going down — stays put after that
+  if('IntersectionObserver' in window){
+    var slideIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); slideIo.unobserve(e.target); }
+      });
+    }, {threshold:0.2, rootMargin:'0px 0px -10% 0px'});
+    document.querySelectorAll('.slide-row').forEach(function(el){ slideIo.observe(el); });
+  } else {
+    document.querySelectorAll('.slide-row').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // active tab highlight
+  var sections = ['dermapen','btx','rf','epilacja','laser-te','pielegnacja','makijaz','cennik']
+    .map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.tabs a'));
+  if('IntersectionObserver' in window && sections.length){
+    var navIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var link = links.find(function(a){ return a.getAttribute('href') === '#' + entry.target.id; });
+        if(!link) return;
+        if(entry.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('active'); });
+          link.classList.add('active');
+        }
+      });
+    }, {rootMargin:'-40% 0px -50% 0px'});
+    sections.forEach(function(s){ navIo.observe(s); });
+  }
+
+  // treatment data — long texts come from the clinic's own Instagram / WhatsApp materials
+  var treatments = {
+    dermapen: {
+      kicker: 'Zabieg 01 · Mikronakłuwanie',
+      title: 'Dermapen',
+      desc: 'Precyzyjne mikronakłuwanie cieniutkimi igiełkami pobudza naturalną regenerację skóry i produkcję kolagenu. Wyrównuje teksturę, spłyca blizny potrądzikowe i drobne zmarszczki, poprawia jędrność i koloryt cery. Zalecana seria 3–4 zabiegów w odstępach 3–4 tygodni.',
+      prices: [['Terapie premium KRX + Dermapen 4.0 · 1 h','od 499 zł'], ['Micronano Needles Arumaris · 1 h','400 zł'], ['Mezoterapia igłowa · 1 h','od 250 zł']]
+    },
+    btx: {
+      kicker: 'Zabieg 02 · Toksyna botulinowa',
+      title: 'Btx',
+      desc: 'Redukcja zmarszczek mimicznych w okolicy czoła, lwiej zmarszczki i kurzych łapek. Zabieg trwa około 15–20 minut, pierwsze efekty widoczne po 3–7 dniach, pełny po 2 tygodniach — i utrzymują się 4–6 miesięcy. Naturalny, wypoczęty wygląd bez efektu maski.',
+      prices: [['BTX — niwelowanie zmarszczek · 30 min','od 350 zł']]
+    },
+    rf: {
+      kicker: 'Zabieg 03 · Radiofrekwencja mikroigłowa Estefrax',
+      title: 'RF Mikroigłowa',
+      desc: 'Królowa zabiegów odmładzających. Nie liftinguje na chwilę — pobudza skórę do przebudowy. Marzysz o jędrniejszej, gładszej i bardziej napiętej skórze, ale nie chcesz decydować się na zabiegi chirurgiczne? To połączenie dwóch technologii: mikronakłuwania oraz fali radiowej RF, które działają jednocześnie.',
+      sections: [
+        {h: 'Jak to działa?', p: ['Cienkie, precyzyjne mikroigły docierają na określoną głębokość skóry, a energia fali radiowej ogrzewa tkanki. W ten sposób uruchamiamy naturalne procesy regeneracyjne i stymulujemy produkcję nowego kolagenu oraz elastyny.', 'Efekt? Skóra stopniowo staje się bardziej napięta, gęstsza i wygładzona.']},
+        {h: 'Co możemy poprawić?', ul: ['Utratę jędrności i elastyczności skóry', 'Zmarszczki i drobne linie', 'Rozszerzone pory', 'Blizny potrądzikowe', 'Nierówną strukturę skóry', 'Wiotkość skóry twarzy, szyi i dekoltu', 'Widoczne oznaki starzenia']},
+        {h: 'Dlaczego warto?', p: ['Radiofrekwencja mikroigłowa nie działa wyłącznie na powierzchni skóry. Jej celem jest pobudzenie głębszych procesów regeneracyjnych, dzięki czemu poprawa jakości skóry rozwija się stopniowo w kolejnych tygodniach. To zabieg dla osób, które chcą nie tylko chwilowego efektu wygładzenia, ale przede wszystkim poprawy kondycji i struktury skóry.']},
+        {h: 'Kiedy zobaczysz efekty?', p: ['Pierwsze oznaki poprawy mogą być widoczne po wygojeniu skóry, natomiast przebudowa kolagenu trwa przez kolejne tygodnie. Najlepsze rezultaty uzyskuje się zazwyczaj w serii zabiegów, dobranej indywidualnie do potrzeb skóry.']},
+        {h: 'Czy to zabieg dla Ciebie?', p: ['Jeśli zauważasz, że Twoja skóra traci jędrność, staje się cieńsza, pojawiają się zmarszczki, rozszerzone pory lub blizny potrądzikowe — radiofrekwencja mikroigłowa może być odpowiedzią na Twoje potrzeby. Nie maskujemy problemu. Pobudzamy skórę, aby pracowała nad swoją jakością.']}
+      ],
+      tagline: 'Piękna skóra zaczyna się od świadomej pielęgnacji i odpowiednio dobranych technologii.',
+      effects: [{before: 'zdjecia/ba-rf-przed.jpg', after: 'zdjecia/ba-rf-po.jpg', alt: ['Policzek z trądzikiem przed zabiegiem RF mikroigłowej', 'Ta sama skóra po 2 zabiegach — wyraźnie gładsza'], caption: 'Przed — zdjęcie z gabinetu. Po — zdjęcie od klientki po 2. zabiegu.'}],
+      prices: [['RF mikroigłowy · 1 h','900 zł'], ['Pakiet 3 zabiegów RF mikroigłowej','1 980 zł']]
+    },
+    epilacja: {
+      kicker: 'Zabieg 04 · Laser diodowy Medilase PRO',
+      title: 'Depilacja Laserowa',
+      desc: 'Golenie? Możesz o tym zapomnieć. Wyobraź sobie poranek bez golenia, wakacje bez maszynki w kosmetyczce i spontaniczne wyjście bez zastanawiania się, czy Twoja skóra jest gotowa. To nie luksus — to komfort, na który możesz sobie pozwolić. W gabinecie pracuję na Medilase PRO, nowoczesnym laserze diodowym wykorzystującym technologię czterech długości fali.',
+      sections: [
+        {h: 'Dlaczego Medilase PRO?', p: ['Nowoczesna technologia powinna iść w parze z komfortem. Dlatego wybór odpowiedniego urządzenia ma znaczenie.'], ul: [
+          '<b>Technologia czterech długości fali</b> — umożliwia oddziaływanie na owłosienie o różnej charakterystyce.',
+          '<b>Zaawansowany system chłodzenia</b> — pomaga ograniczyć odczuwanie ciepła i dyskomfort podczas zabiegu.',
+          '<b>Precyzyjne działanie</b> — energia lasera jest pochłaniana przez melaninę we włosie i oddziałuje na struktury odpowiedzialne za jego wzrost.',
+          '<b>Indywidualny dobór parametrów</b> — każdy zabieg dostosowujemy do potrzeb skóry i rodzaju owłosienia.'
+        ], html: true},
+        {h: 'Czy depilacja laserowa boli?', p: ['To jedno z najczęstszych pytań naszych klientek. Dzięki wydajnemu systemowi chłodzenia Medilase PRO zabieg jest nastawiony na maksymalny komfort. Odczucia mogą różnić się w zależności od obszaru zabiegowego i indywidualnej wrażliwości, jednak nie musisz zakładać, że depilacja laserowa musi być nieprzyjemnym doświadczeniem.']},
+        {h: 'Pożegnaj codzienne golenie', p: ['Regularna seria zabiegów pozwala uzyskać:'], ul: ['długotrwałą redukcję niechcianego owłosienia', 'mniej widoczne i delikatniejsze odrastające włosy', 'ograniczenie problemu wrastających włosków', 'mniej podrażnień związanych z goleniem', 'większy komfort i swobodę każdego dnia']},
+        {h: 'Wybierz swój pakiet', p: ['Nie musisz zastanawiać się, które partie ciała warto połączyć. Przygotowaliśmy gotowe pakiety, dzięki którym zadbasz o kilka obszarów podczas jednej wizyty. Każdy pakiet obejmuje 6 zabiegów — możesz też stworzyć własny, dopasowany do Twoich potrzeb.'], packages: [
+          {name: 'Pure Skin', lead: 'Twój pierwszy krok do gładkiej skóry.', areas: ['Pachy', 'Bikini płytkie', 'Łydki']},
+          {name: 'Femme', lead: 'Kompleksowa pielęgnacja kobiecego ciała.', areas: ['Pachy', 'Bikini głębokie', 'Całe nogi']},
+          {name: 'Signature Full Body', lead: 'Dla kobiet, które chcą kompleksowo zadbać o gładkość skóry.', areas: ['Pachy', 'Bikini głębokie', 'Całe nogi', 'Brzuch', 'Wąsik']}
+        ]},
+        {h: 'Dlaczego warto zacząć już teraz?', p: ['Depilacja laserowa wymaga serii zabiegów, ponieważ laser najskuteczniej działa na włosy znajdujące się w aktywnej fazie wzrostu. Odpowiednie odstępy między sesjami pozwalają stopniowo uzyskiwać coraz lepsze rezultaty. Nie czekaj na lato, żeby zacząć cieszyć się większą swobodą.']}
+      ],
+      tagline: 'Twoja skóra. Twój komfort. Twój wybór.',
+      effects: [{before: 'zdjecia/ba-depilacja-przed.jpg', after: 'zdjecia/ba-depilacja-po.jpg', alt: ['Szyja z gęstym owłosieniem przed depilacją laserową', 'Ta sama okolica po serii zabiegów — wyraźnie mniej włosów'], caption: 'Po serii zabiegów — ok. 70% redukcji włosów.'}],
+      prices: [['Pakiet Pure Skin / Femme / Signature Full Body · 6 zabiegów','od 699 zł'], ['Depilacja laserowa — poszczególne partie · 20 min','100–500 zł'], ['Wosk — wąsik / brwi / broda · 10 min','20 zł']]
+    },
+    'laser-te': {
+      kicker: 'Zabieg 05 · Skin Reset · 1927 nm & 1550 nm',
+      title: 'Laser Tulowo-Erbowy',
+      desc: 'Twoja skóra. Nowy początek. Przebarwienia, szary koloryt, rozszerzone pory, drobne zmarszczki, nierówna struktura skóry? A może Twoja cera straciła blask i świeżość, niezależnie od tego, jakich kosmetyków używasz? Laser tulowy 1927 nm i erbowo-szklany 1550 nm wspierają odnowę skóry, pomagają redukować przebarwienia i poprawiają jej strukturę.',
+      sections: [
+        {h: 'Co możemy poprawić?', ul: [
+          '<b>Przebarwienia i plamy posłoneczne</b> — pomaga rozjaśnić widoczne przebarwienia i wyrównać koloryt skóry.',
+          '<b>Szary, zmęczony wygląd</b> — wspiera odnowę naskórka, dzięki czemu skóra może odzyskać świeżość i blask.',
+          '<b>Rozszerzone pory i nierówna struktura</b> — pomaga wygładzić powierzchnię skóry i poprawić jej wygląd.',
+          '<b>Drobne zmarszczki i oznaki starzenia</b> — wspiera procesy przebudowy skóry, poprawiając jej teksturę i ogólną kondycję.',
+          '<b>Ślady po trądziku</b> — może wspierać poprawę wyglądu skóry z nierównościami i pozostałościami potrądzikowymi.'
+        ], html: true},
+        {h: 'Jak działa laser tulowo-erbowy?', p: ['Laser emituje światło o długości fali 1927 nm lub 1550 nm, które oddziałuje na powierzchowne warstwy skóry. Powstają kontrolowane mikrostrefy oddziaływania, uruchamiające naturalne procesy regeneracyjne. W kolejnych tygodniach skóra stopniowo się odnawia, złuszcza i poprawia swoją strukturę.']},
+        {h: 'Jak wygląda zabieg?', p: ['Zabieg rozpoczynamy od konsultacji i oceny kondycji skóry. Dobieramy parametry odpowiednio do jej potrzeb oraz problemu, z którym się zgłaszasz.', 'Po zabiegu może wystąpić zaczerwienienie, uczucie ciepła i obrzęk, a w następnych dniach stopniowe złuszczanie, kropeczki czy widoczne krateczki — to normalne. Skóra potrzebuje czasu na regenerację, dlatego bardzo ważna jest odpowiednia pielęgnacja pozabiegowa i ochrona SPF 50.']},
+        {h: 'Dla kogo jest ten zabieg?', p: ['Dla Ciebie, jeśli:'], ul: ['masz dość maskowania przebarwień podkładem', 'chcesz poprawić wygląd skóry bez codziennego eksperymentowania z kolejnymi kosmetykami', 'zauważasz utratę blasku i nierówny koloryt', 'chcesz zadbać o oznaki starzenia', 'zależy Ci na gładkiej, zadbanej i promiennej cerze']},
+        {h: 'Nie wiesz, czy to zabieg dla Ciebie?', p: ['Nie musisz znać się na technologiach laserowych. Wystarczy, że powiesz, co chciałabyś zmienić w wyglądzie swojej skóry — podczas konsultacji ocenimy jej potrzeby i dobierzemy odpowiednią terapię.']}
+      ],
+      tagline: 'Nie chodzi o to, żeby zmienić Twoją twarz. Chodzi o to, żeby Twoja skóra pokazała swój najlepszy potencjał.',
+      effects: [{before: 'zdjecia/ba-laser-przed.jpg', after: 'zdjecia/ba-laser-po.jpg', alt: ['Skóra twarzy z przebarwieniami przed zabiegiem laserem tulowym', 'Ta sama skóra 3 tygodnie po pierwszym zabiegu — jaśniejsza i bardziej wyrównana'], caption: 'Przed i 3 tygodnie po pierwszym zabiegu.'}],
+      prices: [['Odnowa frakcyjna','wycena na konsultacji']]
+    },
+    pielegnacja: {
+      kicker: 'Zabieg 06 · Oczyszczanie i nawilżenie',
+      title: 'Zabiegi Pielęgnacyjne',
+      desc: 'Głębokie oczyszczanie, peelingi i maski dopasowane indywidualnie do potrzeb skóry. Nawilżają, wygładzają i przygotowują skórę pod zabiegi zaawansowane — dobra baza każdego planu pielęgnacyjnego.',
+      prices: [['Oczyszczanie wodorowe · 1 h','od 250 zł'], ['Zabieg kwasami · 1 h','200 zł'], ['Konsultacja + zabieg · 1 h','350 zł'], ['Henna pudrowa brwi · 30 min','80 zł'], ['Laminacja brwi + henna · 40 min','130 zł'], ['Uzupełnianie rzęs (stałe klientki) · 2 h','od 170 zł']]
+    },
+    makijaz: {
+      kicker: 'Zabieg 07 · Brwi, kreska, usta',
+      title: 'Makijaż Permanentny',
+      desc: 'Precyzyjna pigmentacja podkreślająca naturalne rysy twarzy, dobrana kolorystycznie do karnacji. Utrzymuje się długo i skraca codzienny rytuał makijażu — efekt naturalny, bez ostrych konturów.',
+      prices: [['Makijaż permanentny brwi · 3 h','900 zł'], ['Makijaż permanentny ust · 3 h','900 zł'], ['Dopigmentowanie · 1 h 30 min','200 zł'], ['Usuwanie pigmentu · 10 min','100 zł']]
+    }
+  };
+
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(text != null) n.textContent = text;
+    return n;
+  }
+
+  // before/after slider: "po" photo underneath, "przed" photo on top, clipped at the handle
+  function effectMedia(fx){
+    var ba = el('div', 'ba');
+    ba.setAttribute('role', 'slider');
+    ba.setAttribute('aria-label', 'Porównanie przed i po — przesuń, aby zobaczyć różnicę');
+    ba.setAttribute('aria-valuemin', '0');
+    ba.setAttribute('aria-valuemax', '100');
+    ba.tabIndex = 0;
+    var after = el('img'); after.src = fx.after; after.alt = fx.alt[1]; after.draggable = false;
+    var beforeWrap = el('div', 'ba-before');
+    var before = el('img'); before.src = fx.before; before.alt = fx.alt[0]; before.draggable = false;
+    beforeWrap.appendChild(before);
+    var handle = el('div', 'ba-handle');
+    var grip = el('div', 'ba-grip');
+    grip.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#2A2420" stroke-width="2" stroke-linecap="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>';
+    handle.appendChild(grip);
+    ba.appendChild(after);
+    ba.appendChild(beforeWrap);
+    ba.appendChild(el('span', 'tag before', 'PRZED'));
+    ba.appendChild(el('span', 'tag after', 'PO'));
+    ba.appendChild(handle);
+
+    var pos = 50;
+    function setPos(pct){
+      pos = Math.max(0, Math.min(100, pct));
+      beforeWrap.style.clipPath = 'inset(0 ' + (100 - pos) + '% 0 0)';
+      handle.style.left = pos + '%';
+      ba.setAttribute('aria-valuenow', Math.round(pos));
+    }
+    function fromPointer(e){
+      var rect = ba.getBoundingClientRect();
+      setPos((e.clientX - rect.left) / rect.width * 100);
+    }
+    var dragging = false;
+    ba.addEventListener('pointerdown', function(e){ dragging = true; ba.setPointerCapture(e.pointerId); fromPointer(e); });
+    ba.addEventListener('pointermove', function(e){ if(dragging) fromPointer(e); });
+    ['pointerup', 'pointercancel'].forEach(function(ev){ ba.addEventListener(ev, function(){ dragging = false; }); });
+    ba.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowLeft'){ e.preventDefault(); setPos(pos - 5); }
+      if(e.key === 'ArrowRight'){ e.preventDefault(); setPos(pos + 5); }
+    });
+    setPos(50);
+    return ba;
+  }
+
+  var modal = document.getElementById('treatmentModal');
+  var modalKicker = document.getElementById('modalKicker');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalDesc = document.getElementById('modalDesc');
+  var modalBody = document.getElementById('modalBody');
+  var modalEffects = document.getElementById('modalEffects');
+  var modalEffectsGrid = document.getElementById('modalEffectsGrid');
+  var modalPriceLines = document.getElementById('modalPriceLines');
+  var lastFocused = null;
+
+  function renderSections(data){
+    modalBody.innerHTML = '';
+    (data.sections || []).forEach(function(sec){
+      modalBody.appendChild(el('h4', null, sec.h));
+      (sec.p || []).forEach(function(t){ modalBody.appendChild(el('p', null, t)); });
+      if(sec.ul){
+        var ul = el('ul');
+        sec.ul.forEach(function(t){
+          var li = el('li');
+          // html items are our own static strings (only <b> for the lead-in phrase)
+          if(sec.html){ li.innerHTML = t; } else { li.textContent = t; }
+          ul.appendChild(li);
+        });
+        modalBody.appendChild(ul);
+      }
+      if(sec.packages){
+        var grid = el('div', 'pkg-grid');
+        sec.packages.forEach(function(pk){
+          var card = el('div', 'pkg');
+          card.appendChild(el('h5', null, pk.name));
+          card.appendChild(el('p', null, pk.lead));
+          var ul = el('ul');
+          pk.areas.forEach(function(a){ ul.appendChild(el('li', null, a)); });
+          card.appendChild(ul);
+          grid.appendChild(card);
+        });
+        modalBody.appendChild(grid);
+      }
+    });
+    if(data.tagline){ modalBody.appendChild(el('p', 'modal-tagline', data.tagline)); }
+  }
+
+  function openTreatment(key){
+    var data = treatments[key];
+    if(!data || !modal) return;
+    modalKicker.textContent = data.kicker;
+    modalTitle.textContent = data.title;
+    modalDesc.textContent = data.desc;
+    renderSections(data);
+    modalPriceLines.innerHTML = '';
+    (data.prices || []).forEach(function(row){
+      var line = el('div', 'price-line');
+      line.appendChild(el('span', null, row[0]));
+      line.appendChild(el('span', 'dots'));
+      line.appendChild(el('span', 'val', row[1]));
+      modalPriceLines.appendChild(line);
+    });
+    modalEffectsGrid.innerHTML = '';
+    var fxList = data.effects || [];
+    modalEffects.hidden = fxList.length === 0;
+    fxList.forEach(function(fx){
+      var fig = el('figure', 'effect-figure');
+      fig.appendChild(effectMedia(fx));
+      fig.appendChild(el('figcaption', null, fx.caption));
+      modalEffectsGrid.appendChild(fig);
+    });
+    modal.querySelector('.modal-panel').scrollTop = 0;
+    lastFocused = document.activeElement;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('modalClose').focus();
+  }
+
+  function closeTreatment(){
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    if(lastFocused) lastFocused.focus();
+  }
+
+  document.querySelectorAll('.index-row[data-treatment]').forEach(function(row){
+    row.addEventListener('click', function(){ openTreatment(row.getAttribute('data-treatment')); });
+    row.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        openTreatment(row.getAttribute('data-treatment'));
+      }
+    });
+  });
+
+  document.getElementById('modalClose').addEventListener('click', closeTreatment);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeTreatment(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('open')) closeTreatment();
+  });
+
+  // hero carousel — only treatments with the clinic's own before/after photos
+  var heroOrder = Object.keys(treatments).filter(function(k){ return (treatments[k].effects || []).length; });
+  heroOrder.sort(function(a, b){ return ['epilacja','laser-te','rf'].indexOf(a) - ['epilacja','laser-te','rf'].indexOf(b); });
+  var heroFrame = document.getElementById('heroFrame');
+  var heroTitle = document.getElementById('heroCarouselTitle');
+  var heroDots = document.getElementById('heroDots');
+  var heroIndex = 0;
+
+  if(heroFrame && heroDots && heroOrder.length){
+    heroOrder.forEach(function(key, i){
+      var dot = el('button', 'hero-dot');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', treatments[key].title);
+      dot.addEventListener('click', function(){ goToHero(i); });
+      heroDots.appendChild(dot);
+    });
+
+    var heroSwitching = false;
+
+    function renderHero(){
+      var key = heroOrder[heroIndex];
+      heroTitle.textContent = treatments[key].title;
+      Array.prototype.slice.call(heroDots.children).forEach(function(d, i){
+        d.classList.toggle('active', i === heroIndex);
+      });
+      heroFrame.innerHTML = '';
+      heroFrame.appendChild(effectMedia(treatments[key].effects[0]));
+    }
+
+    function goToHero(newIndex){
+      if(heroSwitching || newIndex === heroIndex) return;
+      heroSwitching = true;
+      // slideDir +1 = going "next": old content exits left, new content enters from the right
+      var slideDir = ((newIndex - heroIndex + heroOrder.length) % heroOrder.length <= heroOrder.length / 2) ? 1 : -1;
+      heroFrame.style.setProperty('--dir', (-slideDir * 16) + 'px');
+      heroTitle.style.setProperty('--dir', (-slideDir * 10) + 'px');
+      heroFrame.classList.add('fade-out');
+      heroTitle.classList.add('fade-out');
+      setTimeout(function(){
+        heroIndex = newIndex;
+        renderHero();
+        heroFrame.style.setProperty('--dir', (slideDir * 16) + 'px');
+        heroTitle.style.setProperty('--dir', (slideDir * 10) + 'px');
+        // force reflow so the browser registers the new (opposite-side) position before transitioning back to 0
+        void heroFrame.offsetWidth;
+        heroFrame.classList.remove('fade-out');
+        heroTitle.classList.remove('fade-out');
+        heroSwitching = false;
+      }, 260);
+    }
+
+    document.getElementById('heroPrev').addEventListener('click', function(){
+      goToHero((heroIndex - 1 + heroOrder.length) % heroOrder.length);
+    });
+    document.getElementById('heroNext').addEventListener('click', function(){
+      goToHero((heroIndex + 1) % heroOrder.length);
+    });
+    var heroDetailsLink = document.getElementById('heroDetailsLink');
+    if(heroDetailsLink){
+      heroDetailsLink.addEventListener('click', function(){ openTreatment(heroOrder[heroIndex]); });
+    }
+
+    renderHero();
+  }
+})();
+</script>
+
+</body>
+</html>

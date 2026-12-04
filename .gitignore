@@ -1,0 +1,9 @@
+# podgląd dla klientki: publikujemy tylko stronę i zdjęcia, które są na niej użyte
+notatki-whatsapp.md
+.DS_Store
+zdjecia/*
+!zdjecia/ba-*.jpg
+!zdjecia/sesja-01.jpg
+!zdjecia/sesja-02.jpg
+!zdjecia/sesja-07.jpg
+!zdjecia/sesja-10.jpg

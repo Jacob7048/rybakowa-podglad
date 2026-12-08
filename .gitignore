@@ -7,3 +7,6 @@ zdjecia/*
 !zdjecia/sesja-02.jpg
 !zdjecia/sesja-07.jpg
 !zdjecia/sesja-10.jpg
+
+# skrypt Google i podgląd maila nie idą na stronę
+google-script/

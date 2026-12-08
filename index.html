@@ -1161,6 +1161,9 @@
   // For now the key is on Jakub's Web3Forms account (his inbox); switch the recipient to the clinic later.
   // Empty = preview mode, nothing is sent.
   var FORM_ACCESS_KEY = '2963c689-6d5e-44f8-832d-8a0e098031f5';
+  // Main route: Google Apps Script web app (google-script/Code.gs) sends a branded e-mail and logs to a sheet.
+  // Web3Forms above stays as the fallback if the script fails. Empty = skip the script.
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwy24Tjm8A41dGC8ucUZoMkpWdgWyZqP74FuYFgNJnfXY6m-wrFxvt4sA-fQTUa/exec';
   var form = document.getElementById('leadForm');
   if(form){
     var byId = function(id){ return document.getElementById(id); };
@@ -1328,15 +1331,33 @@
       byId('formDone').scrollIntoView({behavior:'smooth', block:'center'});
     }
 
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
-      attempted = true;
-      byId('errSend').hidden = true;
-      if(!validate(true)) return;
-      var data = collect();
-      if(form.botcheck.value){ showDone(data, false); return; }
-      if(!FORM_ACCESS_KEY){ showDone(data, true); return; }
+    // structured copy of the answers for the Google script (it builds the e-mail itself)
+    function collectRaw(){
+      var interest = checked('interest');
+      var contact = interest === 'nie' ? '' : checked('contact');
+      return {
+        interest: interest,
+        name: interest === 'nie' ? '' : nameInputs[0].value.trim(),
+        services: interest === 'nie' ? [] : checkedAll('services').map(function(k){ return treatments[k].title; }),
+        message: byId('fMessage').value.trim(),
+        contact: contact,
+        phone: contact === 'telefon' ? byId('fPhone').value.trim() : '',
+        from: contact === 'telefon' ? fFrom.value : '',
+        to: contact === 'telefon' ? fTo.value : '',
+        email: contact === 'email' ? byId('fEmail').value.trim() : '',
+        consent: byId('fConsent').checked,
+        botcheck: form.botcheck.value
+      };
+    }
 
+    function sendViaScript(raw){
+      // plain-text body keeps it a "simple" request, so the browser skips the CORS preflight Apps Script can't answer
+      return fetch(SCRIPT_URL, {method: 'POST', body: JSON.stringify(raw)})
+        .then(function(r){ return r.json(); })
+        .then(function(res){ if(!res.ok) throw new Error(res.error || 'script failed'); });
+    }
+
+    function sendViaWeb3Forms(data){
       var payload = {
         access_key: FORM_ACCESS_KEY,
         subject: 'Nowe zgłoszenie ze strony' + (data['Imię'] ? ' — ' + data['Imię'] : ''),
@@ -1344,14 +1365,33 @@
       };
       if(data['E-mail']) payload.replyto = data['E-mail'];
       Object.keys(data).forEach(function(k){ payload[k] = data[k]; });
-      var btn = byId('formSubmit');
-      btn.disabled = true; btn.textContent = 'Wysyłam…';
-      fetch('https://api.web3forms.com/submit', {
+      return fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
         body: JSON.stringify(payload)
       }).then(function(r){ return r.json(); }).then(function(res){
         if(res.success !== true) throw new Error(res.message || 'send failed');
+      });
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      attempted = true;
+      byId('errSend').hidden = true;
+      if(!validate(true)) return;
+      var data = collect();
+      if(form.botcheck.value){ showDone(data, false); return; }
+      if(!SCRIPT_URL && !FORM_ACCESS_KEY){ showDone(data, true); return; }
+
+      var btn = byId('formSubmit');
+      btn.disabled = true; btn.textContent = 'Wysyłam…';
+      var sending = SCRIPT_URL
+        ? sendViaScript(collectRaw()).catch(function(){
+            if(FORM_ACCESS_KEY) return sendViaWeb3Forms(data);
+            throw new Error('send failed');
+          })
+        : sendViaWeb3Forms(data);
+      sending.then(function(){
         showDone(data, false);
       }).catch(function(){
         byId('errSend').hidden = false;

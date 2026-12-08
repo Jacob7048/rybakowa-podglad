@@ -431,6 +431,7 @@
   .f-error{color:#B4472F; font-size:0.84rem; font-weight:600; margin-top:8px;}
   .f-error[hidden]{display:none;}
   .f-consent{display:flex; gap:12px; align-items:flex-start; font-size:0.84rem; line-height:1.55; color:var(--ink-soft); cursor:pointer;}
+  .f-marketing{margin-top:18px;}
   .f-consent input{flex:none; width:18px; height:18px; margin-top:2px; accent-color:var(--gold-deep); cursor:pointer;}
   .f-actions{display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top:24px;}
   .f-actions .f-note{font-size:0.82rem; color:var(--ink-soft);}
@@ -724,6 +725,10 @@
               <input class="f-input" id="fEmail" name="email" type="email" autocomplete="email" placeholder="np. anna@gmail.com">
               <p class="f-error" id="errEmail" hidden>Podaj poprawny adres e-mail.</p>
             </div>
+            <label class="f-consent f-marketing">
+              <input type="checkbox" id="fMarketing">
+              <span>Chcę też dostawać mailem rabaty i nowości z gabinetu. Nieobowiązkowo, mogę się wypisać w każdej chwili.</span>
+            </label>
           </fieldset>
 
           <fieldset class="f-step" id="stepConsent" hidden>
@@ -1041,6 +1046,7 @@
     var data = treatments[key];
     if(!data || !modal) return;
     currentTreatment = key;
+    if(window.rybTrack) window.rybTrack(data.title);
     modalKicker.textContent = data.kicker;
     modalTitle.textContent = data.title;
     modalDesc.textContent = data.desc;
@@ -1346,6 +1352,7 @@
         to: contact === 'telefon' ? fTo.value : '',
         email: contact === 'email' ? byId('fEmail').value.trim() : '',
         consent: byId('fConsent').checked,
+        marketing: contact === 'email' && byId('fMarketing').checked,
         botcheck: form.botcheck.value
       };
     }
@@ -1431,6 +1438,16 @@
     update();
   }
 })();
+
+  // statystyki odwiedzin (bez ciasteczek, tylko na domenie gabinetu)
+  (function(){
+    if(!/(^|\.)rybakowa-clinic\.pl$/.test(location.hostname) || !navigator.sendBeacon) return;
+    var url = 'https://script.google.com/macros/s/AKfycbwy24Tjm8A41dGC8ucUZoMkpWdgWyZqP74FuYFgNJnfXY6m-wrFxvt4sA-fQTUa/exec';
+    var send = function(d){ try{ d.type = 'view'; d.w = window.innerWidth; navigator.sendBeacon(url, JSON.stringify(d)); }catch(e){} };
+    var q = new URLSearchParams(location.search);
+    send({page: location.pathname, ref: document.referrer, utm: q.get('utm_source') || ''});
+    window.rybTrack = function(name){ send({event: name}); };
+  })();
 </script>
 
 </body>

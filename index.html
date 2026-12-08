@@ -1298,6 +1298,7 @@
 
     form.addEventListener('change', update);
     form.addEventListener('input', function(){ if(attempted) validate(false); });
+    form.addEventListener('input', function(){ if(window.rybAction) window.rybAction('Formularz: start'); });
 
     function collect(){
       var interest = checked('interest');
@@ -1399,6 +1400,7 @@
           })
         : sendViaWeb3Forms(data);
       sending.then(function(){
+        if(window.rybAction) window.rybAction('Formularz: wysłany');
         showDone(data, false);
       }).catch(function(){
         byId('errSend').hidden = false;
@@ -1439,14 +1441,33 @@
   }
 })();
 
-  // statystyki odwiedzin (bez ciasteczek, tylko na domenie gabinetu)
+  // statystyki odwiedzin (bez ciasteczek, tylko na domenie gabinetu; nie liczymy odświeżeń ani wejść gabinetu)
   (function(){
-    if(!/(^|\.)rybakowa-clinic\.pl$/.test(location.hostname) || !navigator.sendBeacon) return;
+    window.rybTrack = window.rybAction = function(){};
+    if(!/(^|\.)rybakowa-clinic\.pl$/.test(location.hostname) || !navigator.sendBeacon || navigator.webdriver) return;
+    try{ if(localStorage.getItem('rybakowaNieLicz') === '1') return; }catch(e){}
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var repeat = nav && (nav.type === 'reload' || nav.type === 'back_forward');
     var url = 'https://script.google.com/macros/s/AKfycbwy24Tjm8A41dGC8ucUZoMkpWdgWyZqP74FuYFgNJnfXY6m-wrFxvt4sA-fQTUa/exec';
-    var send = function(d){ try{ d.type = 'view'; d.w = window.innerWidth; navigator.sendBeacon(url, JSON.stringify(d)); }catch(e){} };
-    var q = new URLSearchParams(location.search);
-    send({page: location.pathname, ref: document.referrer, utm: q.get('utm_source') || ''});
+    var visit = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+    var send = function(d){ try{ d.type = 'view'; d.w = window.innerWidth; d.v = visit; navigator.sendBeacon(url, JSON.stringify(d)); }catch(e){} };
+    var once = {};
+    if(!repeat){
+      var q = new URLSearchParams(location.search);
+      send({page: location.pathname, ref: document.referrer, utm: q.get('utm_source') || ''});
+    }
     window.rybTrack = function(name){ send({event: name}); };
+    window.rybAction = function(name){ if(once[name]) return; once[name] = 1; send({action: name}); };
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href]');
+      if(!a) return;
+      var h = a.getAttribute('href');
+      if(/^tel:/i.test(h)) window.rybAction('Telefon');
+      else if(/^mailto:/i.test(h)) window.rybAction('E-mail');
+      else if(/wellmify\./i.test(h)) window.rybAction('Umów online');
+      else if(/instagram\.com/i.test(h)) window.rybAction('Instagram');
+      else if(/facebook\.com/i.test(h)) window.rybAction('Facebook');
+    }, true);
   })();
 </script>
 

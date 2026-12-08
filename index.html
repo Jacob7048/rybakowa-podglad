@@ -1157,9 +1157,10 @@
   }
 
   // ---------- contact form ----------
-  // Submissions go by e-mail through Web3Forms: the access key below is tied to
-  // rybakowa.estetycznie@gmail.com (created on web3forms.com). Empty = preview mode, nothing is sent.
-  var FORM_ACCESS_KEY = '';
+  // Submissions go by e-mail through Web3Forms (public key, safe in client code).
+  // For now the key is on Jakub's Web3Forms account (his inbox); switch the recipient to the clinic later.
+  // Empty = preview mode, nothing is sent.
+  var FORM_ACCESS_KEY = '2963c689-6d5e-44f8-832d-8a0e098031f5';
   var form = document.getElementById('leadForm');
   if(form){
     var byId = function(id){ return document.getElementById(id); };

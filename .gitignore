@@ -10,3 +10,6 @@ zdjecia/*
 
 # skrypt Google i podgląd maila nie idą na stronę
 google-script/
+
+# narzędzia do aktualizacji strony (nie idą na stronę)
+narzedzia/

@@ -223,6 +223,24 @@
   section{padding:48px 0;}
   section.alt{background:var(--cream-deep); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
   .section-head{max-width:640px; margin-bottom:56px;}
+
+  /* opinie klientek (z profilu Wellmify, plik opinie.json) */
+  .reviews-top{display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:32px;}
+  .reviews-top .section-head{margin-bottom:0;}
+  .rating-badge{display:flex; align-items:center; gap:16px; background:var(--gold-pale); border-radius:18px; padding:16px 22px;}
+  .rating-badge b{font-family:'Fraunces', Georgia, serif; font-weight:400; font-size:2.6rem; line-height:1; color:var(--ink);}
+  .rating-badge .stars{color:var(--gold); letter-spacing:2px; font-size:1.05rem;}
+  .rating-badge small{display:block; color:var(--ink-soft); font-size:0.82rem;}
+  .reviews-track{display:grid; grid-auto-flow:column; grid-auto-columns:minmax(280px, 340px); gap:18px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 18px; scrollbar-width:thin;}
+  .review{scroll-snap-align:start; background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:24px 22px; display:flex; flex-direction:column; gap:14px; box-shadow:var(--shadow);}
+  .review .stars{color:var(--gold); letter-spacing:2px;}
+  .review p{margin:0; font-size:0.96rem; line-height:1.65; color:var(--ink); display:-webkit-box; -webkit-line-clamp:6; -webkit-box-orient:vertical; overflow:hidden;}
+  .review.open p{-webkit-line-clamp:unset;}
+  .review .more{align-self:flex-start; border:0; background:none; padding:0; font:inherit; font-size:0.84rem; font-weight:700; color:var(--gold-deep); cursor:pointer;}
+  .review footer{margin-top:auto; display:flex; justify-content:space-between; gap:10px; font-size:0.84rem; color:var(--ink-soft); border-top:1px solid var(--line); padding-top:12px;}
+  .review footer b{color:var(--ink);}
+  .reviews-note{font-size:0.8rem; color:var(--ink-soft); margin-top:10px; max-width:760px;}
+  .reviews-cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:22px;}
   .section-head h2{font-size:clamp(1.9rem, 3.2vw, 2.6rem);}
   .section-head p{margin-top:16px; font-size:1rem;}
 
@@ -603,6 +621,25 @@
       <figure><img src="zdjecia/sesja-02.jpg" alt="Właścicielka gabinetu przy urządzeniu do radiofrekwencji mikroigłowej" loading="lazy"><figcaption>Radiofrekwencja mikroigłowa Estefrax</figcaption></figure>
       <figure><img src="zdjecia/sesja-07.jpg" alt="Strefa konsultacji w gabinecie" loading="lazy"><figcaption>Konsultacja przed zabiegiem</figcaption></figure>
       <figure><img src="zdjecia/sesja-10.jpg" alt="Wnętrze gabinetu Rybakowa Estetycznie" loading="lazy"><figcaption>Gabinet w Bogatyni</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- OPINIE (z profilu Wellmify — aktualizacja: python3 narzedzia/pobierz_opinie.py) -->
+  <section id="opinie" hidden>
+    <div class="reviews-top reveal">
+      <div class="section-head">
+        <span class="eyebrow">Opinie klientek</span>
+        <h2>Co mówią klientki po wizycie</h2>
+      </div>
+      <a class="rating-badge" id="ratingBadge" href="https://wellmify.com/pl/bogatynia/rybakowa-estetycznie" target="_blank" rel="noopener" style="text-decoration:none">
+        <b id="ratingValue">5,0</b>
+        <span><span class="stars" aria-hidden="true">★★★★★</span><small id="ratingCount">opinie na Wellmify</small></span>
+      </a>
+    </div>
+    <div class="reviews-track reveal" id="reviewsTrack"></div>
+    <p class="reviews-note" id="reviewsNote"></p>
+    <div class="reviews-cta">
+      <a class="btn-ghost" href="https://wellmify.com/pl/bogatynia/rybakowa-estetycznie" target="_blank" rel="noopener">Wszystkie opinie na Wellmify ↗</a>
     </div>
   </section>
 
@@ -1440,6 +1477,34 @@
     update();
   }
 })();
+
+
+  // opinie klientek z pliku opinie.json (pobieranego z profilu Wellmify)
+  (function(){
+    var sec = document.getElementById('opinie');
+    if(!sec || !window.fetch) return;
+    var MONTHS = ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+    var esc = function(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+    var when = function(d){ var p = String(d || '').split('-'); return p.length === 3 ? (+p[2]) + ' ' + MONTHS[+p[1] - 1] + ' ' + p[0] : ''; };
+    var plural = function(n, a, b, c){ var d = n % 10, t = n % 100; return n === 1 ? a : (d >= 2 && d <= 4 && (t < 12 || t > 14)) ? b : c; };
+    fetch('opinie.json', {cache: 'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
+      if(!d.opinie || !d.opinie.length) return;
+      var avg = Number(d.srednia || 5).toLocaleString('pl-PL', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+      document.getElementById('ratingValue').textContent = avg;
+      document.getElementById('ratingCount').textContent = d.liczba + ' ' + plural(d.liczba, 'opinia', 'opinie', 'opinii') + ' na Wellmify';
+      document.getElementById('reviewsTrack').innerHTML = d.opinie.map(function(o){
+        return '<article class="review"><span class="stars" aria-label="Ocena ' + o.ocena + ' na 5">' + '★★★★★'.slice(0, Math.round(o.ocena || 5)) + '</span>' +
+          '<p>' + esc(o.tekst) + '</p>' + (o.tekst.length > 230 ? '<button class="more" type="button">Czytaj całość</button>' : '') +
+          '<footer><b>' + esc(o.autor) + '</b><span>' + when(o.data) + '</span></footer></article>';
+      }).join('');
+      var after = d.opinie.filter(function(o){ return o.poWizycie; }).length;
+      document.getElementById('reviewsNote').textContent = 'Opinie pochodzą z profilu gabinetu na Wellmify i są przeniesione bez zmian (stan na ' + when(d.pobrano) + '). ' +
+        'Wellmify zbiera opinie od osób, które zarezerwowały i odbyły wizytę' + (after < d.opinie.length ? '; kilka opinii dodano przez link od gabinetu, bez rezerwacji w systemie' : '') + '. Pokazujemy wszystkie opinie z treścią.';
+      sec.querySelectorAll('.more').forEach(function(b){ b.addEventListener('click', function(){ var c = b.closest('.review'); c.classList.toggle('open'); b.textContent = c.classList.contains('open') ? 'Zwiń' : 'Czytaj całość'; }); });
+      sec.hidden = false;
+      sec.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+    }).catch(function(){});
+  })();
 
   // statystyki odwiedzin (bez ciasteczek, tylko na domenie gabinetu; nie liczymy odświeżeń ani wejść gabinetu)
   (function(){

@@ -1157,10 +1157,9 @@
   }
 
   // ---------- contact form ----------
-  // Submissions go by e-mail through FormSubmit (formsubmit.co, no account needed).
-  // The very first submission makes FormSubmit send an "Activate Form" e-mail to this address;
-  // nothing is delivered until the clinic clicks it. Empty = preview mode, nothing is sent.
-  var FORM_EMAIL = 'rybakowa.estetycznie@gmail.com';
+  // Submissions go by e-mail through Web3Forms: the access key below is tied to
+  // rybakowa.estetycznie@gmail.com (created on web3forms.com). Empty = preview mode, nothing is sent.
+  var FORM_ACCESS_KEY = '';
   var form = document.getElementById('leadForm');
   if(form){
     var byId = function(id){ return document.getElementById(id); };
@@ -1335,23 +1334,23 @@
       if(!validate(true)) return;
       var data = collect();
       if(form.botcheck.value){ showDone(data, false); return; }
-      if(!FORM_EMAIL){ showDone(data, true); return; }
+      if(!FORM_ACCESS_KEY){ showDone(data, true); return; }
 
       var payload = {
-        _subject: 'Nowe zgłoszenie ze strony' + (data['Imię'] ? ' — ' + data['Imię'] : ''),
-        _template: 'table',
-        _captcha: 'false'
+        access_key: FORM_ACCESS_KEY,
+        subject: 'Nowe zgłoszenie ze strony' + (data['Imię'] ? ' — ' + data['Imię'] : ''),
+        from_name: 'Strona Rybakowa Estetycznie'
       };
-      if(data['E-mail']) payload._replyto = data['E-mail'];
+      if(data['E-mail']) payload.replyto = data['E-mail'];
       Object.keys(data).forEach(function(k){ payload[k] = data[k]; });
       var btn = byId('formSubmit');
       btn.disabled = true; btn.textContent = 'Wysyłam…';
-      fetch('https://formsubmit.co/ajax/' + FORM_EMAIL, {
+      fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
         body: JSON.stringify(payload)
       }).then(function(r){ return r.json(); }).then(function(res){
-        if(String(res.success) !== 'true') throw new Error(res.message || 'send failed');
+        if(res.success !== true) throw new Error(res.message || 'send failed');
         showDone(data, false);
       }).catch(function(){
         byId('errSend').hidden = false;

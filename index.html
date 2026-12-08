@@ -434,6 +434,10 @@
   .f-consent input{flex:none; width:18px; height:18px; margin-top:2px; accent-color:var(--gold-deep); cursor:pointer;}
   .f-actions{display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top:24px;}
   .f-actions .f-note{font-size:0.82rem; color:var(--ink-soft);}
+  .form-direct{margin-top:28px; padding-top:20px; border-top:1px solid var(--line); font-size:0.92rem;}
+  .form-direct a{color:var(--ink); font-weight:700; text-decoration-color:var(--gold); text-underline-offset:3px; overflow-wrap:anywhere;}
+  .f-error a{color:inherit;}
+  .lead-form [hidden]{display:none !important;}
   .f-honey{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
   .lead-form button[disabled]{opacity:0.6; cursor:progress;}
   .form-done{text-align:center; padding:28px 8px;}
@@ -646,6 +650,7 @@
           <li><b>2</b><span>Wybierz zabiegi, o które chcesz zapytać.</span></li>
           <li><b>3</b><span>Wskaż, jak i kiedy najlepiej się z Tobą skontaktować.</span></li>
         </ol>
+        <p class="form-direct">Wolisz od razu? Zadzwoń: <a href="tel:+48517465111">517 465 111</a><br>albo napisz: <a href="mailto:rybakowa.estetycznie@gmail.com">rybakowa.estetycznie@gmail.com</a></p>
       </div>
 
       <div class="lead-form reveal">
@@ -733,7 +738,7 @@
             <button class="btn-primary" type="submit" id="formSubmit">Wyślij</button>
             <span class="f-note" id="formNote">Odpowiem najszybciej, jak to możliwe.</span>
           </div>
-          <p class="f-error" id="errSend" hidden>Nie udało się wysłać formularza. Spróbuj ponownie albo napisz na Instagramie.</p>
+          <p class="f-error" id="errSend" hidden>Nie udało się wysłać formularza. Spróbuj ponownie albo zadzwoń: <a href="tel:+48517465111">517 465 111</a>.</p>
         </form>
 
         <div class="form-done" id="formDone" hidden>
@@ -780,6 +785,8 @@
       <div>
         <h4>Kontakt</h4>
         <a href="https://www.instagram.com/rybakowa_estetycznie" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="tel:+48517465111">Tel. 517 465 111</a>
+        <a href="mailto:rybakowa.estetycznie@gmail.com">rybakowa.estetycznie@gmail.com</a>
         <a href="#formularz">Formularz kontaktowy</a>
         <a href="#zabiegi">Zabiegi i cennik</a>
         <a href="https://wellmify.com/pl/bogatynia/rybakowa-estetycznie" target="_blank" rel="noopener">Rezerwacja online ↗</a>
@@ -1150,9 +1157,10 @@
   }
 
   // ---------- contact form ----------
-  // Where submissions go: a Web3Forms access key (web3forms.com) tied to the clinic's e-mail.
-  // Left empty = preview mode: the form works, but nothing is sent anywhere.
-  var FORM_ACCESS_KEY = '';
+  // Submissions go by e-mail through FormSubmit (formsubmit.co, no account needed).
+  // The very first submission makes FormSubmit send an "Activate Form" e-mail to this address;
+  // nothing is delivered until the clinic clicks it. Empty = preview mode, nothing is sent.
+  var FORM_EMAIL = 'rybakowa.estetycznie@gmail.com';
   var form = document.getElementById('leadForm');
   if(form){
     var byId = function(id){ return document.getElementById(id); };
@@ -1327,23 +1335,23 @@
       if(!validate(true)) return;
       var data = collect();
       if(form.botcheck.value){ showDone(data, false); return; }
-      if(!FORM_ACCESS_KEY){ showDone(data, true); return; }
+      if(!FORM_EMAIL){ showDone(data, true); return; }
 
       var payload = {
-        access_key: FORM_ACCESS_KEY,
-        subject: 'Nowe zgłoszenie ze strony' + (data['Imię'] ? ' — ' + data['Imię'] : ''),
-        from_name: 'Strona Rybakowa Estetycznie'
+        _subject: 'Nowe zgłoszenie ze strony' + (data['Imię'] ? ' — ' + data['Imię'] : ''),
+        _template: 'table',
+        _captcha: 'false'
       };
-      if(data['E-mail']) payload.replyto = data['E-mail'];
+      if(data['E-mail']) payload._replyto = data['E-mail'];
       Object.keys(data).forEach(function(k){ payload[k] = data[k]; });
       var btn = byId('formSubmit');
       btn.disabled = true; btn.textContent = 'Wysyłam…';
-      fetch('https://api.web3forms.com/submit', {
+      fetch('https://formsubmit.co/ajax/' + FORM_EMAIL, {
         method: 'POST',
         headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
         body: JSON.stringify(payload)
       }).then(function(r){ return r.json(); }).then(function(res){
-        if(!res.success) throw new Error(res.message || 'send failed');
+        if(String(res.success) !== 'true') throw new Error(res.message || 'send failed');
         showDone(data, false);
       }).catch(function(){
         byId('errSend').hidden = false;

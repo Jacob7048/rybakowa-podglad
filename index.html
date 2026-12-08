@@ -136,6 +136,9 @@
     transition:border-color 0.3s ease, background 0.3s ease;
   }
   .btn-ghost:hover{border-color:var(--gold); background:var(--gold-pale);}
+  button.btn-primary, button.btn-ghost{font-family:inherit; cursor:pointer; border-style:solid;}
+  button.btn-primary{border:0;}
+  button.btn-ghost{background:transparent;}
   .hero-stats{display:flex; flex-wrap:wrap; gap:20px 34px; margin-top:32px; padding-top:22px; border-top:1px solid var(--line);}
   .hero-stats div b{display:block; font-family:'Fraunces', serif; font-size:1.5rem; font-weight:500;}
   .hero-stats div span{font-size:0.74rem; color:var(--ink-soft); letter-spacing:0.02em;}
@@ -310,6 +313,8 @@
   .cta-banner h2{color:var(--cream); position:relative; font-size:clamp(1.8rem,3vw,2.4rem);}
   .cta-banner p{color:color-mix(in srgb, var(--cream) 70%, transparent); margin-top:14px; position:relative;}
   .cta-banner .hero-cta{justify-content:center; position:relative;}
+  .cta-banner .btn-ghost{color:var(--cream); border-color:color-mix(in srgb, var(--cream) 35%, transparent);}
+  .cta-banner .btn-ghost:hover{color:var(--ink); background:var(--gold-pale); border-color:var(--gold-pale);}
 
   /* ---------- treatment modal ---------- */
   .modal-overlay{
@@ -381,6 +386,71 @@
     .index-num{grid-area:num;} .index-name{grid-area:name;} .index-arrow{grid-area:arrow;} .index-desc{grid-area:desc;}
     .effects-grid{grid-template-columns:1fr;}
     .foot-grid{grid-template-columns:1fr; gap:28px;}
+  }
+
+  /* ---------- contact form ---------- */
+  section.form-section{border-top:1px solid var(--line); padding-top:56px; scroll-margin-top:80px;}
+  .form-wrap{display:grid; grid-template-columns:minmax(0,0.85fr) minmax(0,1.3fr); gap:56px; align-items:start;}
+  .form-intro h2{font-size:clamp(1.9rem,3.2vw,2.6rem);}
+  .form-intro p{margin-top:16px;}
+  .form-intro ol{list-style:none; padding:0; margin:28px 0 0; display:grid; gap:14px;}
+  .form-intro li{display:flex; gap:14px; align-items:baseline; font-size:0.93rem; color:var(--ink-soft); line-height:1.55;}
+  .form-intro li b{font-family:'Fraunces', serif; font-style:italic; font-weight:500; color:var(--gold-deep); font-size:1.1rem; min-width:1.2em;}
+  .lead-form{background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:36px; box-shadow:var(--shadow); position:relative;}
+  .f-step{border:0; margin:0 0 28px; padding:0; min-width:0;}
+  .f-step[hidden]{display:none;}
+  .f-step.show{animation:fStep 0.45s cubic-bezier(.22,1,.36,1);}
+  @keyframes fStep{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+  .f-label{display:block; font-weight:700; font-size:0.97rem; color:var(--ink); margin:0 0 12px; padding:0;}
+  .f-label .f-hint{font-weight:500; color:var(--ink-soft); font-size:0.84rem;}
+  .f-input{width:100%; font:inherit; font-size:1rem; color:var(--ink); background:#fff; border:1px solid color-mix(in srgb, var(--ink) 18%, transparent); border-radius:3px; padding:13px 14px; transition:border-color 0.2s ease, box-shadow 0.2s ease;}
+  .f-input:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px var(--gold-pale);}
+  .f-input[aria-invalid="true"]{border-color:#B4472F;}
+  textarea.f-input{min-height:96px; resize:vertical; line-height:1.55;}
+  select.f-input{appearance:none; -webkit-appearance:none; padding-right:38px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23726A60' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; background-size:16px; cursor:pointer;}
+  .choices{display:grid; gap:10px;}
+  .choices.cols-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .choices.cols-2{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .choice{position:relative; display:block; cursor:pointer;}
+  .choice input{position:absolute; inset:0; width:100%; height:100%; opacity:0; margin:0; cursor:pointer;}
+  .choice > span{display:flex; align-items:flex-start; gap:11px; height:100%; border:1px solid color-mix(in srgb, var(--ink) 16%, transparent); border-radius:3px; padding:13px 14px; font-size:0.92rem; font-weight:600; color:var(--ink); line-height:1.35; transition:border-color 0.2s ease, background 0.2s ease;}
+  .choice > span::before{content:""; flex:none; width:16px; height:16px; margin-top:1px; border-radius:50%; border:1.5px solid var(--ink-soft); background:#fff; transition:all 0.2s ease;}
+  .choice input[type="checkbox"] + span::before{border-radius:3px;}
+  .choice .c-txt{display:block;}
+  .choice small{display:block; font-weight:500; color:var(--ink-soft); font-size:0.8rem; margin-top:3px;}
+  .choice:hover > span{border-color:var(--gold);}
+  .choice input:checked + span{border-color:var(--gold); background:var(--gold-pale);}
+  .choice input:checked + span::before{border-color:var(--gold-deep); background:var(--gold-deep); box-shadow:inset 0 0 0 3px var(--gold-pale);}
+  .choice input[type="checkbox"]:checked + span::before{box-shadow:none; background:var(--gold-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat;}
+  .choice input:focus-visible + span{outline:2px solid var(--gold-deep); outline-offset:2px;}
+  .f-group[aria-invalid="true"] .choice > span{border-color:#B4472F;}
+  .f-field + .f-field{margin-top:16px;}
+  .f-sub{display:block; font-size:0.84rem; font-weight:600; color:var(--ink); margin-bottom:8px;}
+  .time-row{display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:12px; align-items:center;}
+  .time-row > span{color:var(--ink-soft); font-size:0.9rem;}
+  .f-error{color:#B4472F; font-size:0.84rem; font-weight:600; margin-top:8px;}
+  .f-error[hidden]{display:none;}
+  .f-consent{display:flex; gap:12px; align-items:flex-start; font-size:0.84rem; line-height:1.55; color:var(--ink-soft); cursor:pointer;}
+  .f-consent input{flex:none; width:18px; height:18px; margin-top:2px; accent-color:var(--gold-deep); cursor:pointer;}
+  .f-actions{display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top:24px;}
+  .f-actions .f-note{font-size:0.82rem; color:var(--ink-soft);}
+  .f-honey{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
+  .lead-form button[disabled]{opacity:0.6; cursor:progress;}
+  .form-done{text-align:center; padding:28px 8px;}
+  .form-done[hidden]{display:none;}
+  .form-done .done-icon{width:56px; height:56px; border-radius:50%; background:var(--gold-pale); display:inline-flex; align-items:center; justify-content:center; margin-bottom:18px;}
+  .form-done .done-icon svg{width:26px; height:26px; stroke:var(--gold-deep);}
+  .form-done h3{font-size:1.6rem;}
+  .form-done p{margin:12px auto 0; max-width:42ch;}
+  .form-done .done-preview{font-size:0.8rem; margin-top:18px; padding:10px 14px; border:1px dashed var(--line); border-radius:3px; display:inline-block;}
+  .form-done .btn-ghost{margin-top:24px;}
+  @media (max-width:860px){
+    .form-wrap{grid-template-columns:1fr; gap:32px;}
+    .lead-form{padding:26px 18px;}
+    .choices.cols-3{grid-template-columns:1fr;}
+  }
+  @media (max-width:480px){
+    .choices.cols-2{grid-template-columns:1fr;}
   }
 </style>
 </head>
@@ -556,6 +626,7 @@
 
     <div class="modal-cta">
       <a class="btn-primary" id="modalBook" href="https://wellmify.com/pl/bogatynia/rybakowa-estetycznie" target="_blank" rel="noopener">Umów ten zabieg ↗</a>
+      <button class="btn-ghost" id="modalInterest" type="button">Zapytaj o ten zabieg</button>
       <span style="font-size:0.84rem; color:var(--ink-soft);">Rezerwacja online na Wellmify. Ceny „od” mogą zależeć od zakresu zabiegu.</span>
     </div>
   </div>
@@ -563,14 +634,128 @@
 
 <div class="wrap">
 
+  <!-- CONTACT FORM -->
+  <section class="form-section" id="formularz">
+    <div class="form-wrap">
+      <div class="form-intro reveal">
+        <span class="eyebrow">Formularz kontaktowy</span>
+        <h2>Daj znać, co Cię interesuje</h2>
+        <p>Zostaw kilka informacji, a odezwę się wtedy, kiedy Ci pasuje. Nie wiesz jeszcze, jaki zabieg wybrać? Zaznacz, że potrzebujesz porady, dobierzemy go razem.</p>
+        <ol>
+          <li><b>1</b><span>Zaznacz, czy jesteś zainteresowana zabiegiem.</span></li>
+          <li><b>2</b><span>Wybierz zabiegi, o które chcesz zapytać.</span></li>
+          <li><b>3</b><span>Wskaż, jak i kiedy najlepiej się z Tobą skontaktować.</span></li>
+        </ol>
+      </div>
+
+      <div class="lead-form reveal">
+        <form id="leadForm" novalidate>
+          <div class="f-honey" aria-hidden="true">
+            <label>Nie wypełniaj tego pola <input type="text" name="botcheck" tabindex="-1" autocomplete="off"></label>
+          </div>
+
+          <fieldset class="f-step">
+            <legend class="f-label">Czy jesteś zainteresowana którymś z zabiegów?</legend>
+            <div class="choices cols-3 f-group" id="grpInterest">
+              <label class="choice"><input type="radio" name="interest" value="tak"><span>Tak</span></label>
+              <label class="choice"><input type="radio" name="interest" value="porada"><span>Nie wiem, potrzebuję porady</span></label>
+              <label class="choice"><input type="radio" name="interest" value="nie"><span>Nie, na razie nie</span></label>
+            </div>
+            <p class="f-error" id="errInterest" hidden>Wybierz jedną z odpowiedzi.</p>
+          </fieldset>
+
+          <fieldset class="f-step" id="stepServices" hidden>
+            <legend class="f-label" id="servicesLabel">Jaki zabieg Cię interesuje? <span class="f-hint">(możesz zaznaczyć kilka)</span></legend>
+            <div class="choices cols-2 f-group" id="grpServices"></div>
+            <p class="f-error" id="errServices" hidden>Zaznacz przynajmniej jeden zabieg.</p>
+          </fieldset>
+
+          <fieldset class="f-step" id="stepMessage" hidden>
+            <label class="f-label" for="fMessage" id="messageLabel">Napisz krótko, z czym przychodzisz <span class="f-hint">(opcjonalnie)</span></label>
+            <textarea class="f-input" id="fMessage" name="message" placeholder="Np. przebarwienia na policzkach, chcę wyrównać koloryt skóry"></textarea>
+          </fieldset>
+
+          <fieldset class="f-step" id="stepContact" hidden>
+            <legend class="f-label">Jak wolisz, żebym się z Tobą skontaktowała?</legend>
+            <div class="choices cols-2 f-group" id="grpContact">
+              <label class="choice"><input type="radio" name="contact" value="telefon"><span><span class="c-txt">Telefonicznie<small>zadzwonię w wybranych godzinach</small></span></span></label>
+              <label class="choice"><input type="radio" name="contact" value="email"><span><span class="c-txt">Mailowo<small>odpiszę na podany adres</small></span></span></label>
+            </div>
+            <p class="f-error" id="errContact" hidden>Wybierz sposób kontaktu.</p>
+          </fieldset>
+
+          <fieldset class="f-step" id="stepPhone" hidden>
+            <legend class="f-label">Twoje dane do kontaktu</legend>
+            <div class="f-field">
+              <label class="f-sub" for="fNamePhone">Imię</label>
+              <input class="f-input js-name" id="fNamePhone" type="text" autocomplete="given-name" placeholder="Np. Anna">
+              <p class="f-error js-err-name" hidden>Podaj swoje imię.</p>
+            </div>
+            <div class="f-field">
+              <label class="f-sub" for="fPhone">Numer telefonu</label>
+              <input class="f-input" id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Np. 512 345 678">
+              <p class="f-error" id="errPhone" hidden>Podaj numer telefonu (9 cyfr).</p>
+            </div>
+            <div class="f-field">
+              <span class="f-sub" id="timeLabel">W jakich godzinach najlepiej zadzwonić?</span>
+              <div class="time-row" role="group" aria-labelledby="timeLabel">
+                <select class="f-input" id="fFrom" aria-label="Od godziny"></select>
+                <span>do</span>
+                <select class="f-input" id="fTo" aria-label="Do godziny"></select>
+              </div>
+              <p class="f-error" id="errTime" hidden>Wybierz godziny od–do (godzina „do” musi być późniejsza).</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="f-step" id="stepEmail" hidden>
+            <legend class="f-label">Twoje dane do kontaktu</legend>
+            <div class="f-field">
+              <label class="f-sub" for="fNameEmail">Imię</label>
+              <input class="f-input js-name" id="fNameEmail" type="text" autocomplete="given-name" placeholder="Np. Anna">
+              <p class="f-error js-err-name" hidden>Podaj swoje imię.</p>
+            </div>
+            <div class="f-field">
+              <label class="f-sub" for="fEmail">Adres e-mail</label>
+              <input class="f-input" id="fEmail" name="email" type="email" autocomplete="email" placeholder="np. anna@gmail.com">
+              <p class="f-error" id="errEmail" hidden>Podaj poprawny adres e-mail.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="f-step" id="stepConsent" hidden>
+            <label class="f-consent">
+              <input type="checkbox" id="fConsent">
+              <span>Wyrażam zgodę na przetwarzanie moich danych podanych w formularzu przez gabinet Rybakowa Estetycznie w Bogatyni w celu kontaktu w sprawie zabiegów. Zgodę mogę w każdej chwili wycofać.</span>
+            </label>
+            <p class="f-error" id="errConsent" hidden>Zaznacz zgodę, żebym mogła się z Tobą skontaktować.</p>
+          </fieldset>
+
+          <div class="f-actions" id="formActions" hidden>
+            <button class="btn-primary" type="submit" id="formSubmit">Wyślij</button>
+            <span class="f-note" id="formNote">Odpowiem najszybciej, jak to możliwe.</span>
+          </div>
+          <p class="f-error" id="errSend" hidden>Nie udało się wysłać formularza. Spróbuj ponownie albo napisz na Instagramie.</p>
+        </form>
+
+        <div class="form-done" id="formDone" hidden>
+          <div class="done-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3 id="doneTitle">Dziękuję!</h3>
+          <p id="doneText">Formularz został wysłany.</p>
+          <p class="done-preview" id="donePreview" hidden>Wersja podglądowa: formularz nie jest jeszcze podłączony, więc to zgłoszenie nigdzie nie trafiło.</p>
+          <div><button class="btn-ghost" type="button" id="formAgain">Wypełnij jeszcze raz</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA -->
   <section style="padding-top:8px;">
     <div class="cta-banner reveal">
       <span class="eyebrow" style="color:var(--gold-deep);">Umów się</span>
       <h2>Pierwszy krok to konsultacja</h2>
-      <p>Napisz przez Instagram, dobierzemy zabieg do Twoich potrzeb i skóry — ceny i efekty każdego zabiegu znajdziesz po kliknięciu w niego wyżej.</p>
+      <p>Napisz przez Instagram albo zostaw kontakt w formularzu, dobierzemy zabieg do Twoich potrzeb i skóry — ceny i efekty każdego zabiegu znajdziesz po kliknięciu w niego wyżej.</p>
       <div class="hero-cta">
         <a class="btn-primary" href="https://wellmify.com/pl/bogatynia/rybakowa-estetycznie" target="_blank" rel="noopener">Zarezerwuj online</a>
+        <a class="btn-ghost" href="#formularz">Zostaw kontakt</a>
         <a class="btn-ghost" href="https://www.instagram.com/rybakowa_estetycznie" target="_blank" rel="noopener">Napisz na Instagramie</a>
       </div>
     </div>
@@ -595,6 +780,7 @@
       <div>
         <h4>Kontakt</h4>
         <a href="https://www.instagram.com/rybakowa_estetycznie" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="#formularz">Formularz kontaktowy</a>
         <a href="#zabiegi">Zabiegi i cennik</a>
         <a href="https://wellmify.com/pl/bogatynia/rybakowa-estetycznie" target="_blank" rel="noopener">Rezerwacja online ↗</a>
         <span style="display:block; font-size:0.9rem; color:var(--ink-soft); margin-top:4px;">Bogatynia, Dolny Śląsk</span>
@@ -843,9 +1029,11 @@
     if(data.tagline){ modalBody.appendChild(el('p', 'modal-tagline', data.tagline)); }
   }
 
+  var currentTreatment = null;
   function openTreatment(key){
     var data = treatments[key];
     if(!data || !modal) return;
+    currentTreatment = key;
     modalKicker.textContent = data.kicker;
     modalTitle.textContent = data.title;
     modalDesc.textContent = data.desc;
@@ -959,6 +1147,240 @@
     }
 
     renderHero();
+  }
+
+  // ---------- contact form ----------
+  // Where submissions go: a Web3Forms access key (web3forms.com) tied to the clinic's e-mail.
+  // Left empty = preview mode: the form works, but nothing is sent anywhere.
+  var FORM_ACCESS_KEY = '';
+  var form = document.getElementById('leadForm');
+  if(form){
+    var byId = function(id){ return document.getElementById(id); };
+    var steps = {
+      services: byId('stepServices'), message: byId('stepMessage'), contact: byId('stepContact'),
+      phone: byId('stepPhone'), email: byId('stepEmail'), consent: byId('stepConsent'), actions: byId('formActions')
+    };
+    var fFrom = byId('fFrom'), fTo = byId('fTo');
+    var nameInputs = Array.prototype.slice.call(form.querySelectorAll('.js-name'));
+    var attempted = false;
+
+    // treatment checkboxes come from the same data as the treatment menu
+    Object.keys(treatments).forEach(function(key){
+      var lab = el('label', 'choice');
+      var inp = document.createElement('input');
+      inp.type = 'checkbox'; inp.name = 'services'; inp.value = key;
+      lab.appendChild(inp);
+      lab.appendChild(el('span', null, treatments[key].title));
+      byId('grpServices').appendChild(lab);
+    });
+
+    function pad(n){ return (n < 10 ? '0' : '') + n; }
+    function toMin(t){ var p = t.split(':'); return (+p[0]) * 60 + (+p[1]); }
+    function toTime(m){ return Math.floor(m / 60) + ':' + pad(m % 60); }
+    [fFrom, fTo].forEach(function(sel){
+      sel.appendChild(new Option('Godzina', ''));
+      for(var m = 8 * 60; m <= 20 * 60; m += 30){ sel.appendChild(new Option(toTime(m), toTime(m))); }
+    });
+    fFrom.addEventListener('change', function(){
+      if(fFrom.value && (!fTo.value || toMin(fTo.value) <= toMin(fFrom.value))){
+        fTo.value = toTime(Math.min(toMin(fFrom.value) + 120, 20 * 60));
+        if(fTo.value === fFrom.value) fTo.value = '';
+      }
+    });
+
+    // both name fields (phone / e-mail variant) hold the same value
+    nameInputs.forEach(function(inp){
+      inp.addEventListener('input', function(){
+        nameInputs.forEach(function(other){ if(other !== inp) other.value = inp.value; });
+      });
+    });
+
+    function checked(name){ var c = form.querySelector('input[name="' + name + '"]:checked'); return c ? c.value : ''; }
+    function checkedAll(name){
+      return Array.prototype.slice.call(form.querySelectorAll('input[name="' + name + '"]:checked')).map(function(c){ return c.value; });
+    }
+    function show(step, on){
+      if(on && step.hidden){
+        step.hidden = false;
+        step.classList.remove('show'); void step.offsetWidth; step.classList.add('show');
+      } else if(!on){
+        step.hidden = true;
+      }
+    }
+
+    function update(){
+      var interest = checked('interest');
+      var contact = checked('contact');
+      var wantsContact = interest === 'tak' || interest === 'porada';
+      show(steps.services, wantsContact);
+      show(steps.message, !!interest);
+      show(steps.contact, wantsContact);
+      show(steps.phone, wantsContact && contact === 'telefon');
+      show(steps.email, wantsContact && contact === 'email');
+      show(steps.consent, wantsContact && !!contact);
+      show(steps.actions, interest === 'nie' || (wantsContact && !!contact));
+
+      byId('servicesLabel').innerHTML = interest === 'porada'
+        ? 'Czy coś już wpadło Ci w oko? <span class="f-hint">(opcjonalnie)</span>'
+        : 'Jaki zabieg Cię interesuje? <span class="f-hint">(możesz zaznaczyć kilka)</span>';
+      byId('messageLabel').innerHTML = interest === 'porada'
+        ? 'Napisz krótko, z czym przychodzisz <span class="f-hint">(opcjonalnie)</span>'
+        : interest === 'nie'
+          ? 'Chcesz coś dodać? <span class="f-hint">(opcjonalnie)</span>'
+          : 'Masz pytanie albo coś do dodania? <span class="f-hint">(opcjonalnie)</span>';
+      byId('formSubmit').textContent = interest === 'nie' ? 'Wyślij odpowiedź' : 'Wyślij';
+      byId('formNote').textContent = interest === 'nie' ? 'Dziękuję, że poświęciłaś chwilę.' : 'Odezwę się najszybciej, jak to możliwe.';
+      if(attempted) validate(false);
+    }
+
+    function setError(errId, fieldEl, bad){
+      var err = typeof errId === 'string' ? byId(errId) : errId;
+      if(err) err.hidden = !bad;
+      if(fieldEl) fieldEl.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      return bad;
+    }
+
+    function validate(focusFirst){
+      var interest = checked('interest');
+      var contact = checked('contact');
+      var firstBad = null;
+      function check(bad, errId, fieldEl, focusEl){
+        setError(errId, fieldEl, bad);
+        if(bad && !firstBad) firstBad = focusEl || fieldEl;
+      }
+      check(!interest, 'errInterest', byId('grpInterest'), form.querySelector('input[name="interest"]'));
+      var wantsContact = interest === 'tak' || interest === 'porada';
+      check(interest === 'tak' && checkedAll('services').length === 0, 'errServices', byId('grpServices'), form.querySelector('input[name="services"]'));
+      check(wantsContact && !contact, 'errContact', byId('grpContact'), form.querySelector('input[name="contact"]'));
+      nameInputs.forEach(function(inp){
+        var active = wantsContact && !inp.closest('.f-step').hidden;
+        check(active && !inp.value.trim(), inp.parentNode.querySelector('.js-err-name'), inp);
+      });
+      if(wantsContact && contact === 'telefon'){
+        var digits = byId('fPhone').value.replace(/\D/g, '').replace(/^(00)?48(?=\d{9}$)/, '');
+        check(digits.length !== 9, 'errPhone', byId('fPhone'));
+        var badTime = !fFrom.value || !fTo.value || toMin(fTo.value) <= toMin(fFrom.value);
+        check(badTime, 'errTime', null, !fFrom.value ? fFrom : fTo);
+        fFrom.setAttribute('aria-invalid', badTime && !fFrom.value ? 'true' : 'false');
+        fTo.setAttribute('aria-invalid', badTime && !!fFrom.value ? 'true' : 'false');
+      } else {
+        ['errPhone', 'errTime'].forEach(function(id){ byId(id).hidden = true; });
+      }
+      if(wantsContact && contact === 'email'){
+        check(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(byId('fEmail').value.trim()), 'errEmail', byId('fEmail'));
+      } else {
+        byId('errEmail').hidden = true;
+      }
+      check(wantsContact && !!contact && !byId('fConsent').checked, 'errConsent', null, byId('fConsent'));
+      if(firstBad && focusFirst){
+        firstBad.focus({preventScroll:true});
+        firstBad.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+      return !firstBad;
+    }
+
+    form.addEventListener('change', update);
+    form.addEventListener('input', function(){ if(attempted) validate(false); });
+
+    function collect(){
+      var interest = checked('interest');
+      var contact = checked('contact');
+      var labels = {tak:'Tak, jest zainteresowana', porada:'Nie jest zdecydowana, potrzebuje porady', nie:'Nie, na razie nie'};
+      var data = {'Zainteresowanie': labels[interest]};
+      var services = checkedAll('services').map(function(k){ return treatments[k].title; });
+      if(interest !== 'nie' && services.length) data['Zabiegi'] = services.join(', ');
+      var msg = byId('fMessage').value.trim();
+      if(msg) data['Wiadomość'] = msg;
+      if(interest !== 'nie'){
+        data['Imię'] = nameInputs[0].value.trim();
+        if(contact === 'telefon'){
+          data['Preferowany kontakt'] = 'Telefon';
+          data['Telefon'] = byId('fPhone').value.trim();
+          data['Godziny kontaktu'] = fFrom.value + '–' + fTo.value;
+        } else {
+          data['Preferowany kontakt'] = 'E-mail';
+          data['E-mail'] = byId('fEmail').value.trim();
+        }
+      }
+      return data;
+    }
+
+    function showDone(data, preview){
+      var interest = checked('interest');
+      var name = data['Imię'];
+      byId('doneTitle').textContent = name ? 'Dziękuję, ' + name + '!' : 'Dziękuję za odpowiedź!';
+      byId('doneText').textContent = interest === 'nie'
+        ? 'Jeśli zmienisz zdanie, zajrzyj do menu zabiegów albo napisz do mnie na Instagramie.'
+        : data['Telefon']
+          ? 'Zadzwonię pod numer ' + data['Telefon'] + ' między ' + fFrom.value + ' a ' + fTo.value + '.'
+          : 'Odpiszę na adres ' + data['E-mail'] + '.';
+      byId('donePreview').hidden = !preview;
+      form.hidden = true;
+      byId('formDone').hidden = false;
+      byId('formDone').scrollIntoView({behavior:'smooth', block:'center'});
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      attempted = true;
+      byId('errSend').hidden = true;
+      if(!validate(true)) return;
+      var data = collect();
+      if(form.botcheck.value){ showDone(data, false); return; }
+      if(!FORM_ACCESS_KEY){ showDone(data, true); return; }
+
+      var payload = {
+        access_key: FORM_ACCESS_KEY,
+        subject: 'Nowe zgłoszenie ze strony' + (data['Imię'] ? ' — ' + data['Imię'] : ''),
+        from_name: 'Strona Rybakowa Estetycznie'
+      };
+      if(data['E-mail']) payload.replyto = data['E-mail'];
+      Object.keys(data).forEach(function(k){ payload[k] = data[k]; });
+      var btn = byId('formSubmit');
+      btn.disabled = true; btn.textContent = 'Wysyłam…';
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify(payload)
+      }).then(function(r){ return r.json(); }).then(function(res){
+        if(!res.success) throw new Error(res.message || 'send failed');
+        showDone(data, false);
+      }).catch(function(){
+        byId('errSend').hidden = false;
+      }).then(function(){
+        btn.disabled = false; update();
+      });
+    });
+
+    byId('formAgain').addEventListener('click', function(){
+      form.reset();
+      attempted = false;
+      form.querySelectorAll('[aria-invalid]').forEach(function(n){ n.setAttribute('aria-invalid', 'false'); });
+      form.querySelectorAll('.f-error').forEach(function(n){ n.hidden = true; });
+      byId('formDone').hidden = true;
+      form.hidden = false;
+      update();
+    });
+
+    // "Zapytaj o ten zabieg" in the treatment modal: jump to the form with that treatment ticked
+    var modalInterest = byId('modalInterest');
+    if(modalInterest){
+      modalInterest.addEventListener('click', function(){
+        var key = currentTreatment;
+        closeTreatment();
+        if(!form.hidden){
+          form.querySelector('input[name="interest"][value="tak"]').checked = true;
+          var box = form.querySelector('input[name="services"][value="' + key + '"]');
+          if(box) box.checked = true;
+          update();
+        }
+        byId('formularz').scrollIntoView({behavior:'smooth', block:'start'});
+        var firstContact = form.querySelector('input[name="contact"]');
+        if(firstContact && !form.hidden) firstContact.focus({preventScroll:true});
+      });
+    }
+
+    update();
   }
 })();
 </script>

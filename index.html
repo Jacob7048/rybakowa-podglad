@@ -10,6 +10,10 @@
 <meta property="og:description" content="Zabiegi kosmetologii estetycznej w Bogatyni. Umów wizytę: tel. 517 465 111 lub online.">
 <meta property="og:image" content="https://rybakowa-clinic.pl/gabinet.jpg">
 <meta property="og:url" content="https://rybakowa-clinic.pl/">
+<meta property="og:locale:alternate" content="de_DE">
+<link rel="alternate" hreflang="pl" href="https://rybakowa-clinic.pl/">
+<link rel="alternate" hreflang="de" href="https://rybakowa-clinic.pl/de/">
+<link rel="alternate" hreflang="x-default" href="https://rybakowa-clinic.pl/">
 <link rel="icon" href="favicon.ico?v=2" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=2"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,7 +87,7 @@
   }
   header .bar{
     max-width:1180px; margin:0 auto;
-    display:flex; align-items:center; justify-content:space-between; gap:24px;
+    display:flex; align-items:center; justify-content:space-between; gap:18px;
   }
   header.scrolled{
     background:color-mix(in srgb, var(--cream) 92%, transparent);
@@ -96,7 +100,7 @@
     text-decoration:none; color:var(--ink); white-space:nowrap;
   }
   .logo em{font-style:italic; color:var(--gold);}
-  nav.tabs{display:flex; gap:26px; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none;}
+  nav.tabs{display:flex; gap:18px; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none;}
   nav.tabs::-webkit-scrollbar{display:none;}
   nav.tabs a{
     font-size:0.82rem; font-weight:600; text-decoration:none; color:var(--ink-soft);
@@ -118,10 +122,24 @@
   .book-btn:hover{background:transparent; color:var(--ink); transform:translateY(-1px);}
   :root[data-theme="dark"] .book-btn, @media (prefers-color-scheme:dark){}
   .nav-toggle{display:none;}
+  .bar-end{display:flex; align-items:center; gap:12px; flex:none;}
+  .lang-switch{
+    font-size:0.72rem; font-weight:800; letter-spacing:0.08em; line-height:1; text-decoration:none;
+    color:var(--ink-soft); border:1px solid var(--line); border-radius:2px; padding:10px 8px;
+    transition:color 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+  }
+  .lang-switch:hover{color:var(--ink); border-color:var(--gold); background:var(--gold-pale);}
   @media (max-width:480px){
     header, header.scrolled{padding:14px 16px;}
     .logo{font-size:1.05rem;}
     .book-btn{font-size:0.66rem; padding:9px 13px; letter-spacing:0.01em;}
+    header .bar{gap:10px;}
+    .bar-end{gap:6px;}
+    .lang-switch{font-size:0.64rem; padding:8px 6px; letter-spacing:0.04em;}
+  }
+  @media (max-width:400px){
+    .logo{font-size:0.98rem;}
+    .book-btn{padding:9px 10px;}
   }
 
   /* ---------- hero ---------- */
@@ -483,6 +501,7 @@
   }
   @media (max-width:480px){
     .choices.cols-2{grid-template-columns:1fr;}
+    .strip-points{grid-template-columns:1fr; gap:18px;}
   }
 </style>
 </head>
@@ -502,7 +521,10 @@
       <a href="#pielegnacja">Pielęgnacja</a>
       <a href="#makijaz">Makijaż Permanentny</a>
     </nav>
-    <a class="book-btn" href="https://wellmify.com/pl/bogatynia/rybakowa-estetycznie" target="_blank" rel="noopener">Umów wizytę</a>
+    <div class="bar-end">
+      <a class="lang-switch" href="de/" hreflang="de" lang="de" title="Deutsche Version">DE</a>
+      <a class="book-btn" href="https://wellmify.com/pl/bogatynia/rybakowa-estetycznie" target="_blank" rel="noopener">Umów wizytę</a>
+    </div>
   </div>
 </header>
 <div class="nav-spacer" id="top"></div>
@@ -846,6 +868,7 @@
     </div>
     <div class="foot-bottom">
       <span>© 2026 Rybakowa Estetycznie</span>
+      <a href="de/" hreflang="de" lang="de" style="color:inherit;">Deutsche Version</a>
     </div>
   </div>
 </footer>

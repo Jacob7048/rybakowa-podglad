@@ -2,13 +2,13 @@
 <html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow">
 <title>Rybakowa Estetycznie — Kosmetikstudio in Bogatynia nahe Zittau</title>
-<meta name="description" content="Rybakowa Estetycznie — Studio für ästhetische Kosmetologie in Bogatynia (Polen), nahe Zittau. Dermapen, RF-Microneedling, Laser-Haarentfernung, Thulium-Erbium-Laser, Permanent Make-up und Pflegebehandlungen. Termine: Tel. +48 517 465 111 oder online.">
+<meta name="description" content="Rybakowa Estetycznie — Studio für ästhetische Kosmetologie in Bogatynia (Polen), nahe Zittau. Dermapen, RF-Microneedling, Laser-Haarentfernung, Thulium-Erbium-Laser, Permanent Make-up und Pflegebehandlungen. Kontakt per E-Mail, Termine online.">
 <link rel="canonical" href="https://rybakowa-clinic.pl/de/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:locale:alternate" content="pl_PL">
 <meta property="og:title" content="Rybakowa Estetycznie — Kosmetikstudio in Bogatynia nahe Zittau">
-<meta property="og:description" content="Ästhetische Kosmetologie in Bogatynia, nahe Zittau. Termin vereinbaren: Tel. +48 517 465 111 oder online.">
+<meta property="og:description" content="Ästhetische Kosmetologie in Bogatynia, nahe Zittau. Kontakt per E-Mail, Termine online.">
 <meta property="og:image" content="https://rybakowa-clinic.pl/gabinet.jpg">
 <meta property="og:url" content="https://rybakowa-clinic.pl/de/">
 <link rel="alternate" hreflang="pl" href="https://rybakowa-clinic.pl/">
@@ -166,6 +166,7 @@
   button.btn-primary, button.btn-ghost{font-family:inherit; cursor:pointer; border-style:solid;}
   button.btn-primary{border:0;}
   button.btn-ghost{background:transparent;}
+  .lang-note{margin-top:18px; font-size:0.86rem; color:var(--ink-soft);}
   .hero-stats{display:flex; flex-wrap:wrap; gap:20px 34px; margin-top:32px; padding-top:22px; border-top:1px solid var(--line);}
   .hero-stats div b{display:block; font-family:'Fraunces', serif; font-size:1.5rem; font-weight:500;}
   .hero-stats div span{font-size:0.74rem; color:var(--ink-soft); letter-spacing:0.02em;}
@@ -541,6 +542,7 @@
         <a class="btn-primary" href="https://wellmify.com/de/bogatynia/rybakowa-estetycznie" target="_blank" rel="noopener">Termin reservieren</a>
         <a class="btn-ghost" href="#zabiegi">Behandlungen ansehen</a>
       </div>
+      <p class="lang-note">Kontakt nur per E-Mail — Sie können gern auf Deutsch schreiben.</p>
       <div class="hero-stats">
         <div><b>7</b><span>Behandlungsbereiche</span></div>
         <div><b>1:1</b><span>individuelle Beratung</span></div>
@@ -713,13 +715,13 @@
       <div class="form-intro reveal">
         <span class="eyebrow">Kontaktformular</span>
         <h2>Sagen Sie mir, was Sie interessiert</h2>
-        <p>Hinterlassen Sie ein paar Angaben, und ich melde mich zu einer Zeit, die Ihnen passt. Sie wissen noch nicht, welche Behandlung die richtige ist? Kreuzen Sie an, dass Sie eine Beratung wünschen — wir wählen sie gemeinsam aus.</p>
+        <p>Hinterlassen Sie ein paar Angaben, und ich antworte Ihnen per E-Mail. Sie wissen noch nicht, welche Behandlung die richtige ist? Kreuzen Sie an, dass Sie eine Beratung wünschen — wir wählen sie gemeinsam aus.</p>
         <ol>
           <li><b>1</b><span>Geben Sie an, ob Sie an einer Behandlung interessiert sind.</span></li>
           <li><b>2</b><span>Wählen Sie die Behandlungen, zu denen Sie Fragen haben.</span></li>
-          <li><b>3</b><span>Sagen Sie mir, wie und wann ich Sie am besten erreiche.</span></li>
+          <li><b>3</b><span>Geben Sie Ihre E-Mail-Adresse an — ich antworte schriftlich.</span></li>
         </ol>
-        <p class="form-direct">Lieber direkt? Rufen Sie an: <a href="tel:+48517465111">+48 517 465 111</a><br>oder schreiben Sie: <a href="mailto:rybakowa.estetycznie@gmail.com">rybakowa.estetycznie@gmail.com</a></p>
+        <p class="form-direct">Im Studio wird Polnisch gesprochen, deshalb ist der Kontakt nur per E-Mail möglich. Schreiben Sie gern auf Deutsch — ich antworte mithilfe eines Übersetzers.<br><br>Lieber direkt? Schreiben Sie an: <a href="mailto:rybakowa.estetycznie@gmail.com">rybakowa.estetycznie@gmail.com</a></p>
       </div>
 
       <div class="lead-form reveal">
@@ -749,11 +751,10 @@
             <textarea class="f-input" id="fMessage" name="message" placeholder="Z. B. Pigmentflecken auf den Wangen, ich wünsche mir einen ebenmäßigeren Teint"></textarea>
           </fieldset>
 
-          <fieldset class="f-step" id="stepContact" hidden>
+          <fieldset class="f-step" id="stepContact" hidden style="display:none">
             <legend class="f-label">Wie möchten Sie kontaktiert werden?</legend>
             <div class="choices cols-2 f-group" id="grpContact">
-              <label class="choice"><input type="radio" name="contact" value="telefon"><span><span class="c-txt">Telefonisch<small>ich rufe zur gewählten Uhrzeit an</small></span></span></label>
-              <label class="choice"><input type="radio" name="contact" value="email"><span><span class="c-txt">Per E-Mail<small>ich antworte an Ihre Adresse</small></span></span></label>
+              <label class="choice"><input type="radio" name="contact" value="email" checked><span><span class="c-txt">Per E-Mail<small>ich antworte an Ihre Adresse</small></span></span></label>
             </div>
             <p class="f-error" id="errContact" hidden>Bitte wählen Sie eine Kontaktart.</p>
           </fieldset>
@@ -807,7 +808,7 @@
             <button class="btn-primary" type="submit" id="formSubmit">Senden</button>
             <span class="f-note" id="formNote">Ich melde mich so schnell wie möglich.</span>
           </div>
-          <p class="f-error" id="errSend" hidden>Das Formular konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder rufen Sie an: <a href="tel:+48517465111">+48 517 465 111</a>.</p>
+          <p class="f-error" id="errSend" hidden>Das Formular konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an <a href="mailto:rybakowa.estetycznie@gmail.com">rybakowa.estetycznie@gmail.com</a>.</p>
         </form>
 
         <div class="form-done" id="formDone" hidden>
@@ -826,11 +827,11 @@
     <div class="cta-banner reveal">
       <span class="eyebrow" style="color:var(--gold-deep);">Termin</span>
       <h2>Der erste Schritt ist eine Beratung</h2>
-      <p>Schreiben Sie mir auf Instagram oder hinterlassen Sie Ihre Kontaktdaten im Formular — wir wählen die Behandlung passend zu Ihren Bedürfnissen und Ihrer Haut. Preise und Ergebnisse finden Sie oben, wenn Sie auf eine Behandlung klicken.</p>
+      <p>Schreiben Sie mir eine E-Mail (gern auf Deutsch) oder hinterlassen Sie Ihre Adresse im Formular — wir wählen die Behandlung passend zu Ihren Bedürfnissen und Ihrer Haut. Preise und Ergebnisse finden Sie oben, wenn Sie auf eine Behandlung klicken.</p>
       <div class="hero-cta">
         <a class="btn-primary" href="https://wellmify.com/de/bogatynia/rybakowa-estetycznie" target="_blank" rel="noopener">Online buchen</a>
         <a class="btn-ghost" href="#formularz">Kontakt hinterlassen</a>
-        <a class="btn-ghost" href="https://www.instagram.com/rybakowa_estetycznie" target="_blank" rel="noopener">Auf Instagram schreiben</a>
+        <a class="btn-ghost" href="mailto:rybakowa.estetycznie@gmail.com">E-Mail schreiben</a>
       </div>
     </div>
   </section>
@@ -853,12 +854,12 @@
       </div>
       <div>
         <h4>Kontakt</h4>
-        <a href="https://www.instagram.com/rybakowa_estetycznie" target="_blank" rel="noopener">Instagram ↗</a>
-        <a href="tel:+48517465111">Tel. +48 517 465 111</a>
         <a href="mailto:rybakowa.estetycznie@gmail.com">rybakowa.estetycznie@gmail.com</a>
         <a href="#formularz">Kontaktformular</a>
         <a href="#zabiegi">Behandlungen und Preise</a>
         <a href="https://wellmify.com/de/bogatynia/rybakowa-estetycznie" target="_blank" rel="noopener">Online-Buchung ↗</a>
+        <span style="display:block; font-size:0.9rem; color:var(--ink-soft); margin-top:4px;">Kontakt nur per E-Mail (gern auf Deutsch)</span>
+        <a href="https://www.instagram.com/rybakowa_estetycznie" target="_blank" rel="noopener">Instagram ↗</a>
         <span style="display:block; font-size:0.9rem; color:var(--ink-soft); margin-top:4px;">Bogatynia, Niederschlesien (Polen)</span>
       </div>
     </div>
@@ -1295,7 +1296,7 @@
       var wantsContact = interest === 'tak' || interest === 'porada';
       show(steps.services, wantsContact);
       show(steps.message, !!interest);
-      show(steps.contact, wantsContact);
+      show(steps.contact, false); // auf der deutschen Seite nur E-Mail
       show(steps.phone, wantsContact && contact === 'telefon');
       show(steps.email, wantsContact && contact === 'email');
       show(steps.consent, wantsContact && !!contact);
@@ -1371,13 +1372,13 @@
       var interest = checked('interest');
       var contact = checked('contact');
       var labels = {tak:'Tak, jest zainteresowana', porada:'Nie jest zdecydowana, potrzebuje porady', nie:'Nie, na razie nie'};
-      var data = {'Wersja strony': 'niemiecka (klientka może nie mówić po polsku)', 'Zainteresowanie': labels[interest]};
+      var data = {'Wersja strony': 'niemiecka — klientka raczej nie mówi po polsku, odpowiedz mailem', 'Zainteresowanie': labels[interest]};
       var services = checkedAll('services').map(function(k){ return treatments[k].pl; });
       if(interest !== 'nie' && services.length) data['Zabiegi'] = services.join(', ');
       var msg = byId('fMessage').value.trim();
       if(msg) data['Wiadomość'] = msg;
       if(interest !== 'nie'){
-        data['Imię'] = nameInputs[0].value.trim();
+        data['Imię'] = byId('fNameEmail').value.trim();
         if(contact === 'telefon'){
           data['Preferowany kontakt'] = 'Telefon';
           data['Telefon'] = byId('fPhone').value.trim().replace(/^00/, '+');
@@ -1395,7 +1396,7 @@
       var name = data['Imię'];
       byId('doneTitle').textContent = name ? 'Vielen Dank, ' + name + '!' : 'Vielen Dank für Ihre Antwort!';
       byId('doneText').textContent = interest === 'nie'
-        ? 'Falls Sie es sich anders überlegen, schauen Sie sich die Behandlungen an oder schreiben Sie mir auf Instagram.'
+        ? 'Falls Sie es sich anders überlegen, schauen Sie sich die Behandlungen an oder schreiben Sie mir eine E-Mail.'
         : data['Telefon']
           ? 'Ich rufe Sie unter ' + data['Telefon'] + ' zwischen ' + fFrom.value + ' und ' + fTo.value + ' Uhr an.'
           : 'Ich antworte an ' + data['E-mail'] + '.';
@@ -1411,9 +1412,9 @@
       var contact = interest === 'nie' ? '' : checked('contact');
       return {
         interest: interest,
-        name: interest === 'nie' ? '' : nameInputs[0].value.trim(),
+        name: interest === 'nie' ? '' : byId('fNameEmail').value.trim(),
         services: interest === 'nie' ? [] : checkedAll('services').map(function(k){ return treatments[k].pl; }),
-        message: (function(m){ var n = 'Wysłane z niemieckiej wersji strony (klientka może nie mówić po polsku).'; return m ? n + '\n\n' + m : n; })(byId('fMessage').value.trim()),
+        message: (function(m){ var n = 'Wysłane z niemieckiej wersji strony — klientka raczej nie mówi po polsku, odpowiedz mailem (np. przez tłumacza).'; return m ? n + '\n\n' + m : n; })(byId('fMessage').value.trim()),
         contact: contact,
         phone: contact === 'telefon' ? byId('fPhone').value.trim().replace(/^00/, '+') : '',
         from: contact === 'telefon' ? fFrom.value : '',
@@ -1499,8 +1500,7 @@
           update();
         }
         byId('formularz').scrollIntoView({behavior:'smooth', block:'start'});
-        var firstContact = form.querySelector('input[name="contact"]');
-        if(firstContact && !form.hidden) firstContact.focus({preventScroll:true});
+        if(!form.hidden) byId('fNameEmail').focus({preventScroll:true});
       });
     }
 
